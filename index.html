@@ -140,24 +140,20 @@ body{margin:0;background:#FFFFFF}
 .bbh .w{display:inline-block;will-change:transform,opacity,filter;transition:opacity var(--dur) var(--ease) var(--d,0ms),transform var(--dur) var(--ease) var(--d,0ms),filter var(--dur) var(--ease) var(--d,0ms)}
 .bbh.is-armed:not(.is-revealed) .rv{opacity:0;transform:translateY(22px);filter:blur(10px)}
 .bbh.is-armed:not(.is-revealed) .w{opacity:0;transform:translateY(26px);filter:blur(10px)}
-.bbh-pre{position:fixed;inset:0;z-index:10000;display:none;background:#04140C;color:#fff;overflow:hidden;font-family:'Onest',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;--p:0}
+.bbh-pre{position:fixed;inset:0;z-index:10000;display:none;background:#04140C;color:#fff;overflow:hidden;transition:opacity .75s cubic-bezier(.22,1,.36,1),visibility 0s linear .75s}
 .bbh-pre.is-on,html.bb-preloading .bbh-pre{display:block}
 html.bb-preloading,html.bb-preloading body{overflow:hidden}
-.bbh-pre::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.12;mix-blend-mode:overlay;background-image:var(--bb-grain)}
-.bbh-pre-glow{position:absolute;left:50%;top:52%;width:120vmax;height:120vmax;translate:-50% -50%;pointer-events:none;background:radial-gradient(closest-side,rgba(106,162,54,.2) 0%,rgba(106,162,54,.07) 38%,rgba(4,20,12,0) 70%);transform:scale(calc(.72 + var(--p) * .28));opacity:calc(.5 + var(--p) * .5)}
-.bbh-pre-in{position:absolute;left:50%;top:50%;translate:-50% -50%;display:flex;flex-direction:column;align-items:center;gap:22px;will-change:transform,opacity;animation:bbhPreIn 1s cubic-bezier(.22,1,.36,1) both}
-@keyframes bbhPreIn{from{opacity:0;transform:translateY(10px) scale(.98);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
-.bbh-pre-logo{position:relative;width:min(58vw,230px);aspect-ratio:174/37}
-.bbh-pre-logo svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.bbh-pre-logo path{fill:currentColor}
-.bbh-pre-logo .g{color:rgba(255,255,255,.14)}
-.bbh-pre-logo .f{color:#fff;clip-path:inset(0 calc((1 - var(--p)) * 100%) 0 0);-webkit-clip-path:inset(0 calc((1 - var(--p)) * 100%) 0 0)}
-.bbh-pre-line{position:relative;width:min(40vw,168px);height:2px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}
-.bbh-pre-line i{position:absolute;inset:0;border-radius:inherit;background:#6AA236;box-shadow:0 0 12px rgba(106,162,54,.8);transform-origin:0 50%;transform:scaleX(var(--p))}
-.bbh-pre-foot{position:absolute;left:max(20px,env(safe-area-inset-left));right:max(20px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));display:flex;align-items:flex-end;justify-content:space-between;gap:16px;animation:bbhPreIn 1s cubic-bezier(.22,1,.36,1) .15s both}
-.bbh-pre-cap{font-size:11px;font-weight:500;line-height:1.5;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.46)}
-.bbh-pre-num{display:inline-flex;align-items:flex-start;gap:3px;font-size:44px;font-weight:300;line-height:.8;letter-spacing:-.04em;color:#fff;font-variant-numeric:tabular-nums}
-.bbh-pre-num small{font-size:13px;font-weight:500;letter-spacing:0;color:#6AA236;margin-top:2px}
+.bbh-pre::before{content:"";position:absolute;left:50%;top:50%;width:150vmax;height:150vmax;translate:-50% -50%;pointer-events:none;background:radial-gradient(closest-side,rgba(106,162,54,.13) 0%,rgba(106,162,54,.04) 40%,rgba(4,20,12,0) 72%)}
+.bbh-pre-in{position:absolute;left:50%;top:50%;translate:-50% -50%;display:flex;flex-direction:column;align-items:center;gap:30px;transition:transform .9s cubic-bezier(.22,1,.36,1),opacity .6s cubic-bezier(.22,1,.36,1)}
+.bbh-pre-sun{display:block;width:7px;height:7px;border-radius:50%;background:#F7DEA8;box-shadow:0 0 14px 5px rgba(244,200,120,.42),0 0 46px 18px rgba(244,200,120,.14);animation:bbhSunIn 1.2s cubic-bezier(.22,1,.36,1) both,bbhSunBr 2.4s ease-in-out 1.2s infinite alternate;transition:transform 1s cubic-bezier(.22,1,.36,1),opacity .8s ease}
+@keyframes bbhSunIn{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes bbhSunBr{to{transform:scale(1.25)}}
+.bbh-pre-logo{display:block;width:min(44vw,172px);height:auto;aspect-ratio:174/37;fill:#fff;opacity:.94;-webkit-mask-image:linear-gradient(90deg,#000 44%,transparent 56%);mask-image:linear-gradient(90deg,#000 44%,transparent 56%);-webkit-mask-size:250% 100%;mask-size:250% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:100% 0;mask-position:100% 0;animation:bbhLogo 1.25s cubic-bezier(.45,0,.2,1) .25s both}
+@keyframes bbhLogo{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
+.bbh-pre.is-out{opacity:0;visibility:hidden}
+.bbh-pre.is-out .bbh-pre-in{transform:translateY(-14px);opacity:0}
+.bbh-pre.is-out .bbh-pre-sun{animation:none;transform:scale(9);opacity:0}
+@media (min-width:1024px){.bbh-pre-logo{width:210px}}
 @media (max-width:1023.98px) and (max-height:700px){.bbh-pill{display:none}.bbh-top{gap:0}}
 @media (min-width:600px) and (max-width:1023.98px){.bbh-h1{font-size:clamp(40px,7.4cqw,60px)}.bbh-desc{max-width:460px;font-size:15.5px}}
 @media (min-width:1024px){
@@ -177,11 +173,6 @@ html.bb-preloading,html.bb-preloading body{overflow:hidden}
 .bbh-btn-ghost{height:56px;padding:0 22px}
 .bbh-proof{margin-top:clamp(18px,2.8cqh,28px);justify-content:flex-start;font-size:13.5px;color:rgba(255,255,255,.8)}
 .bbh-proof li.bbh-dt{display:inline-flex}
-.bbh-pre-logo{width:260px}
-.bbh-pre-line{width:190px}
-.bbh-pre-foot{left:max(30px,calc((100% - 1380px) / 2));right:max(30px,calc((100% - 1380px) / 2));bottom:34px}
-.bbh-pre-cap{font-size:12px}
-.bbh-pre-num{font-size:64px}
 }
 @media (min-width:1024px) and (max-width:1279.98px){.bbh{--cx:74%;--sh:38cqh}.bbh-lf{display:none}.bbh-ls{display:inline}.bbh-proof li.bbh-dt{display:none}.bbh-copy{width:min(46cqw,600px)}}
 @media (prefers-reduced-motion: reduce){.bbh .rv,.bbh .w,.bbh-btn{transition:none!important}}
@@ -2473,16 +2464,257 @@ section[id],div[id]{scroll-margin-top:96px}
 .bb-photo img{background:#E9E4DC}
 @media (min-width:600px) and (max-width:1023.98px){.ct .ct-map{height:auto;aspect-ratio:2048/2743}}
 
+/* ===================== v5: мобильная версия — разгрузка, типографика, производительность ===================== */
+/* ---- hero: без камней, фон как главный визуал ---- */
+@media (max-width:1023.98px){
+.bbh-scrim{height:50%;background:linear-gradient(to bottom,rgba(1,8,5,0) 0%,rgba(1,8,5,.5) 38%,rgba(1,8,5,.86) 100%)}
+.bbh-proof{display:none}
+.bbh-desc{font-size:15px;line-height:1.45;color:rgba(255,255,255,.84)}
+}
+/* ---- типографика мобильной версии: единая шкала, двухтоновые лиды, больше воздуха ---- */
+@media (max-width:1023.98px){
+:root{--v5-it:#56813A;--v5-lead:#6E6E68}
+.bb-sec{padding-top:72px;padding-bottom:80px}
+.bb-head{gap:14px}
+.bb-h2,#bb-slider .section-title,#bb-passes .section-title,#bb-reviews .reviews-title,.trc-title{font-size:34px;line-height:1.04;font-weight:500;letter-spacing:-.04em;text-wrap:balance}
+.bb-h2 .bb-it,#bb-slider .section-title em,#bb-passes .section-title em,#bb-reviews .reviews-title em,.trc-title em{font-family:'EB Garamond',Georgia,serif;font-style:italic;font-weight:400;font-size:1.1em;line-height:1;letter-spacing:-.01em;color:var(--v5-it)}
+.bb-lead,#bb-slider .section-lede,#bb-reviews .reviews-desc{font-size:16px;line-height:1.5;letter-spacing:-.012em;color:var(--v5-lead);opacity:1;text-wrap:pretty}
+.bb-lead b,.bb-lead strong,#bb-slider .section-lede b,#bb-reviews .reviews-desc strong{font-weight:500;color:#0B0B0B}
+.bb-lead em{font-family:inherit;font-style:normal}
+}
+@media (max-width:599.98px){.t-d{display:none}}
+@media (min-width:600px){.t-m{display:none}}
+/* ---- блок после hero: меньше элементов в одном экране ---- */
+@media (max-width:1023.98px){
+.tr-sheet{padding-top:44px;padding-bottom:64px}
+.trc-backdrop{opacity:.5}
+.trc-title{margin-top:18px}
+.trc-stats{order:3;margin-top:34px;padding-top:28px}
+.trc-stats div{padding:0 4px}
+.trc-stats b{font-size:40px}
+.trc-stats span{margin-top:10px;font-size:12.5px;line-height:1.35;color:#7A7A74}
+.trc-cta{order:4;margin-top:26px;flex-direction:row;justify-content:center;flex-wrap:wrap;gap:8px;width:auto}
+.trc-cta .bb-btn{width:auto;min-height:44px;padding:4px 5px 4px 5px;gap:8px;font-size:14px;border-color:#ECECE8;box-shadow:0 1px 2px rgba(16,28,16,.04)}
+.trc-cta .trc-ic{width:34px;height:34px;border:0;background:#F4F4F1}
+.trc-cta .trc-ic .bi{width:20px;height:20px}
+.trc-cta .bb-arr{width:32px;height:32px;background:#F2F2EE;color:#0B0B0B}
+.trc-cta .bb-arr svg{width:13px;height:13px}
+.trc-cards{order:5;margin-top:40px}
+.trc-foot{order:6}
+.trc-card{box-shadow:0 1px 2px rgba(16,28,16,.04),0 16px 34px -24px rgba(16,28,16,.28)}
+}
+@media (max-width:599.98px){.trc-d{display:none!important}.trc-m{display:inline!important}}
+/* ---- бесконечная карусель (телефоны) ---- */
+@media (max-width:599.98px){
+.bb-car{--car-gap:20px;--cw:min(340px,calc(100vw - 72px));display:grid!important;grid-template-columns:var(--cw);gap:0!important;overflow:hidden!important;overflow:clip!important;scroll-snap-type:none!important;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:none}
+.bb-car>*{grid-area:1/1;width:var(--cw)!important;min-width:0;flex:none!important;scroll-snap-align:none!important;will-change:transform;transition:none}
+.bb-car.is-drag{cursor:grabbing}
+.bb-car:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.trc-cards.bb-car{margin:40px -20px -26px;padding:8px 20px 40px;width:calc(100% + 40px)}
+.ab .ab-rail.bb-car{margin:24px -20px -22px;padding:8px 20px 40px}
+}
+/* ---- «О BodyBrush»: легче карточки, мягкие тени ---- */
+@media (max-width:1023.98px){
+.ab{padding-top:16px;padding-bottom:40px}
+.ab .ab-tag{display:none}
+.ab .ab-x{display:none}
+.ab .ab-w{padding:12px 14px}
+.ab-body{padding:18px 18px 22px;gap:8px}
+.ab-body h3{font-size:22px}
+.ab-p{font-size:15px;line-height:1.45;color:#6E6E68}
+.ab-feat .ab-p{color:rgba(255,255,255,.72)}
+.ab-card.bb-card{box-shadow:0 1px 2px rgba(16,28,16,.04),0 14px 30px -22px rgba(16,28,16,.3)}
+.ab-feat{box-shadow:0 1px 2px rgba(4,20,12,.1),0 18px 36px -24px rgba(4,20,12,.5)}
+.ab-feat-big b{font-size:64px}
+.ab-feat-kv div{padding:9px 0}
+.ab-feat-kv dd{white-space:nowrap}
+.ab .bb-rail-foot{margin-top:4px}
+}
+/* ---- sticky-stack: затемнение на всю ширину, без масштабирования и белых краёв ---- */
+.bb-stack.is-on>#about,.bb-stack.is-on>#about.is-stacked{transform:none;border-radius:0}
+.bb-stack.is-on>#about::after{border-radius:0;background:#06120C;opacity:calc(var(--stk,0) * .3)}
+.bb-stack.is-on>#about.is-stacked{will-change:auto}
+/* ---- «Почему BodyBrush» (ритуал): стопка панелей без скачков высоты ---- */
+#bb-slider .slide-left-inner{display:grid}
+#bb-slider .sl-pane{grid-area:1/1;display:flex;flex-direction:column;min-width:0;opacity:0;visibility:hidden;transition:opacity .3s var(--ease),visibility 0s linear .3s}
+#bb-slider .sl-pane.is-on{opacity:1;visibility:visible;transition:opacity .45s var(--ease) .06s,visibility 0s}
+#bb-slider .sl-pane .cta-button{margin-top:auto}
+#bb-slider .sl-pane.fade-in .slide-feature{animation:riPop .5s var(--ease) both;animation-delay:calc(.12s + var(--k,0) * 60ms)}
+/* окно-виджет: чистая плотная поверхность вместо мутного стекла */
+#bb-slider .widget-inner{background:#FBFBF9;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;box-shadow:0 1px 2px rgba(0,0,0,.12),0 24px 48px -22px rgba(0,0,0,.6)}
+#bb-slider .chat-widget{gap:0}
+#bb-slider .chat-header{padding-bottom:12px;border-bottom:1px solid #EDEDE8}
+#bb-slider .chat-feed{position:relative;margin:10px 0 0;padding:10px;border-radius:14px;background:#F1F2EE;-webkit-mask-image:none;mask-image:none}
+#bb-slider .chat-feed::before{content:"";position:absolute;left:0;right:0;top:0;height:26px;z-index:1;pointer-events:none;border-radius:14px 14px 0 0;background:linear-gradient(#F1F2EE,rgba(241,242,238,0))}
+#bb-slider .chat-msg-bot,#bb-slider .chat-typing{background:#fff;box-shadow:none;border:1px solid rgba(11,11,11,.05)}
+#bb-slider .chat-msg-user{background:#6AA236;color:#fff}
+#bb-slider .chat-result{margin-top:10px;background:#EEF4E6;border-color:rgba(106,162,54,.18)}
+#bb-slider .tg-widget{margin:0;height:100%;border-radius:14px}
+@media (max-width:1023.98px){
+#bb-slider .section-why{padding-top:72px;padding-bottom:80px}
+#bb-slider .section-header{gap:14px;margin-bottom:28px}
+#bb-slider .tag{margin-bottom:22px}
+#bb-slider .slide-left{min-height:0;box-shadow:0 1px 2px rgba(16,28,16,.04),0 14px 30px -24px rgba(16,28,16,.3)}
+#bb-slider .slide-left-inner{padding:20px 18px 18px}
+#bb-slider .slide-desc{font-size:15px;line-height:1.45;color:#6E6E68}
+#bb-slider .slide-features{flex-direction:column;align-items:flex-start;flex-wrap:nowrap;gap:8px;margin:18px 0 22px}
+#bb-slider .slide-feature{min-height:40px;padding:5px 16px 5px 5px;gap:10px;font-size:14px;color:#1E1E1E}
+#bb-slider .sf-ic{width:30px;height:30px}
+#bb-slider .sf-ic .ri-ic{width:16px;height:16px}
+#bb-slider .slide-content.fade-out{filter:none}
+#bb-slider .slide-content.fade-in{animation-name:riSlideInM}
+#bb-slider .widget-inner{box-shadow:0 1px 2px rgba(0,0,0,.14),0 18px 36px -20px rgba(0,0,0,.55)}
+#bb-slider .chat-feed>.chat-msg:first-child,#bb-slider .chat-result-tags{display:none}
+#bb-slider .chat-result{padding:12px 13px}
+}
+@keyframes riSlideInM{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* ---- «Подбор ритуала»: текст отдельно, квиз проще ---- */
+@media (max-width:1023.98px){
+.qz-meta{display:none}
+.qz-paper{margin-top:40px;border-radius:24px;border-color:#E8E8E3;box-shadow:0 1px 2px rgba(20,28,20,.05),0 24px 48px -32px rgba(20,28,20,.34)}
+.qz-paper::before{display:none}
+.qz-ph{display:none}
+.qz-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:18px 18px 0;background:none;border:0}
+.qz-st{display:flex;flex-direction:column;align-items:stretch;gap:9px;min-height:36px;padding:0;border-radius:0;background:none!important;box-shadow:none!important;text-align:left}
+.qz-st::before{content:"";display:block;height:4px;border-radius:4px;background:#E9E9E4;transition:background-color .35s var(--ease)}
+.qz-st.is-done::before{background:#A8CD84}
+.qz-st.is-cur::before{background:var(--accent)}
+.qz-st-n{display:none}
+.qz-st-t small{font-size:11.5px;font-weight:500;letter-spacing:0;text-transform:none;color:#A2A29C}
+.qz-st.is-cur .qz-st-t small{color:#0B0B0B}
+.qz-st.is-done .qz-st-t small{color:var(--accent-ink)}
+.qz-st-t b,.qz-st.is-done .qz-st-t b{display:none}
+.qz-stage{padding:20px 18px 18px}
+.qz-kick{display:none}
+.qz-qt{margin-top:0;font-size:22px;line-height:1.2;letter-spacing:-.03em}
+.qz-opts{margin:12px 0 0;gap:0}
+.qz-opts button{min-height:58px;padding:10px 2px;gap:14px;border-radius:0;border-top:1px solid #F0F0EC}
+.qz-opts button:first-child{border-top:0}
+.qz-opts button:hover,.qz-opts button[aria-checked="true"]{background:none}
+.qz-opts button[aria-checked="true"] .qz-ol{color:var(--accent-ink)}
+.qz-box{border-radius:50%;border-color:#D2D2CC}
+.qz-hint{display:none}
+.qz-ol{font-size:16px}
+.qz-res-k{font-size:11.5px;letter-spacing:.06em}
+}
+/* ---- услуги: список по три, заметнее преимущества ---- */
+@media (max-width:1023.98px){
+.sv .sv-rail{display:flex;flex-direction:column;gap:16px;overflow:visible;margin:28px 0 0;padding:0;scroll-snap-type:none}
+.sv .sv-rail>.sv-card{width:auto;flex:none}
+.sv .sv-rail>.sv-card:nth-child(n+4){display:none}
+.sv.is-all .sv-rail>.sv-card:nth-child(n+4){display:flex;animation:svIn .5s var(--ease) both}
+.sv .sv-rf{display:none}
+.sv-media{height:216px}
+.sv-body{padding:18px 18px 18px;gap:12px}
+.sv-body h3{font-size:22px}
+.sv-desc{font-size:15px;line-height:1.45;color:#6E6E68;-webkit-line-clamp:4}
+.sv-all{margin-top:24px}
+.sv-all .bb-arr svg{transition:transform .4s var(--ease)}
+.sv.is-all .sv-all .bb-arr svg{transform:rotate(-45deg)}
+.vv{margin-top:28px!important}
+}
+@keyframes svIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.sv-body .bb-ticks{gap:10px;padding:14px 14px 14px 12px;border-radius:16px;background:#F0F5EA;border:1px solid rgba(106,162,54,.16)}
+.sv-body .bb-ticks li{font-size:14px;font-weight:500;line-height:1.35;color:#16210F}
+.sv-body .bb-ticks .bb-check{width:20px;height:20px;background:var(--accent);color:#fff}
+.sv-body .bb-ticks .bb-check svg{width:12px;height:12px}
+.sv-body .bb-ticks .sv-more{color:#5E6B55!important;font-weight:400}
+.sv-body .bb-ticks .sv-more .bb-check{background:#fff;color:var(--accent-ink);box-shadow:inset 0 0 0 1px rgba(106,162,54,.3)}
+/* ненавязчивый разделитель перед «Абонементы и сертификаты» */
+#bb-passes .section-passes{position:relative}
+#bb-passes .section-passes::before{content:"";position:absolute;left:50%;top:0;width:min(300px,64%);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,rgba(11,11,11,0),rgba(11,11,11,.12) 30%,rgba(11,11,11,.12) 70%,rgba(11,11,11,0))}
+#bb-passes .section-passes::after{content:"";position:absolute;left:50%;top:-5px;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1.5px var(--accent),0 0 0 5px #fff}
+@media (max-width:1023.98px){#bb-passes .section-passes{padding-top:72px;padding-bottom:80px}#bb-passes .passes-head{gap:14px}}
+/* ---- отзывы на тёмном фоне ---- */
+#bb-reviews .section-reviews{position:relative;isolation:isolate;background:#04140C;background-image:var(--bb-deep);color:#fff}
+#bb-reviews .section-reviews::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.1;mix-blend-mode:overlay;background-image:var(--bb-grain);pointer-events:none}
+#bb-reviews .section-tag{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);color:#fff}
+#bb-reviews .section-tag .dot{background:#9BD35F;box-shadow:0 0 0 4px rgba(155,211,95,.18)}
+#bb-reviews .reviews-title{color:#fff}
+#bb-reviews .reviews-title em,#bb-reviews .reviews-title em{color:#C4E887}
+#bb-reviews .reviews-desc{color:rgba(255,255,255,.62)}
+#bb-reviews .reviews-desc strong{color:#fff}
+#bb-reviews .review-card{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1)}
+#bb-reviews .review-card:hover{border-color:rgba(255,255,255,.2);box-shadow:none}
+#bb-reviews .author-name{color:#fff}
+#bb-reviews .author-stars svg{fill:#9BD35F}
+#bb-reviews .author-stars svg path{fill:#9BD35F}
+#bb-reviews .review-text{color:rgba(255,255,255,.8)}
+#bb-reviews .review-toggle{color:#C4E887}
+#bb-reviews .review-foot{border-top-color:rgba(255,255,255,.1)}
+#bb-reviews .review-date{color:rgba(255,255,255,.46)}
+#bb-reviews .review-source{color:rgba(255,255,255,.62)}
+#bb-reviews .review-source:hover{color:#fff}
+#bb-reviews .avatar.color-1{background:#3B3526;color:#EDE5D3}
+#bb-reviews .avatar.color-2{background:#233A2B;color:#D6E8D4}
+#bb-reviews .avatar.color-3{background:#3A2C25;color:#EBDDD5}
+#bb-reviews .avatar.color-4{background:#26303B;color:#D6DEEA}
+#bb-reviews .avatar.color-5{background:#382733;color:#EBD8E3}
+#bb-reviews .avatar.color-6{background:#27352A;color:#D8E6D3}
+#bb-reviews .cta-ghost,#bb-reviews .action-btn{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);color:#fff}
+#bb-reviews .cta-ghost .arr,#bb-reviews .action-btn .arr{background:#fff}
+#bb-reviews .action-btn .arr svg path{stroke:#0B0B0B}
+#bb-reviews .cta-ghost:hover,#bb-reviews .action-btn:hover{background:#fff;border-color:#fff;color:#0B0B0B}
+#bb-reviews .cta-ghost:hover .arr,#bb-reviews .action-btn:hover .arr{background:var(--accent)}
+#bb-reviews .cta-ghost:hover .arr svg path,#bb-reviews .action-btn:hover .arr svg path{stroke:#fff}
+@media (max-width:1023.98px){#bb-reviews .section-reviews{padding-top:72px;padding-bottom:80px}#bb-reviews .reviews-head{gap:14px;margin-bottom:32px}}
+/* ---- производительность телефона: без backdrop-filter (размытие фона пересчитывается каждый кадр прокрутки) ---- */
+@media (max-width:1023.98px){
+#bb-header .site-header{background:rgba(8,26,16,.42);-webkit-backdrop-filter:none;backdrop-filter:none}
+#bb-header .site-header.is-pinned{background:rgba(255,255,255,.95);-webkit-backdrop-filter:none;backdrop-filter:none}
+#bb-header .menu-overlay,.bk-scrim{-webkit-backdrop-filter:none;backdrop-filter:none}
+.bk-dock{background:rgba(255,255,255,.96);-webkit-backdrop-filter:none;backdrop-filter:none}
+.bb-glass,.bb-dur.bb-glass{background:rgba(255,255,255,.92);-webkit-backdrop-filter:none;backdrop-filter:none}
+.bbh-pill,.bbh-btn-ghost{background:rgba(8,28,17,.5);-webkit-backdrop-filter:none;backdrop-filter:none}
+.ab .ab-w{background:rgba(255,255,255,.9);-webkit-backdrop-filter:none;backdrop-filter:none}
+.ct-rt{background:rgba(255,255,255,.97);-webkit-backdrop-filter:none;backdrop-filter:none}
+.fnb-cta{background:rgba(6,20,12,.55);-webkit-backdrop-filter:none;backdrop-filter:none}
+#bb-passes .cert-format{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.12)}
+/* короткие и лёгкие появления: контент не «догружается» на глазах */
+[data-rev]{transition-duration:.45s}
+[data-rev=""]{transform:translateY(10px)}
+.bb-js .bb-block .anim-rise{transform:translateY(12px);transition-duration:.55s;transition-delay:0s!important}
+#bb-passes .reveal{transition-duration:.55s!important;transition-delay:0s!important}
+.fnb-title .w{filter:none!important}
+}
+/* ---- оценки высот для content-visibility (близко к реальным → без скачков при прыжках по якорям) ---- */
+@supports (content-visibility:auto){
+#services{contain-intrinsic-size:auto 2050px}#bb-passes{contain-intrinsic-size:auto 1320px}#bb-reviews{contain-intrinsic-size:auto 1210px}#contacts{contain-intrinsic-size:auto 1670px}#bb-footer{contain-intrinsic-size:auto 1340px}
+@media (min-width:600px){#services{contain-intrinsic-size:auto 1920px}#bb-passes{contain-intrinsic-size:auto 1190px}#bb-reviews{contain-intrinsic-size:auto 1440px}#contacts{contain-intrinsic-size:auto 2110px}#bb-footer{contain-intrinsic-size:auto 960px}}
+@media (min-width:1024px){#services{contain-intrinsic-size:auto 1700px}#bb-passes{contain-intrinsic-size:auto 1045px}#bb-reviews{contain-intrinsic-size:auto 1230px}#contacts{contain-intrinsic-size:auto 1275px}#bb-footer{contain-intrinsic-size:auto 545px}}
+}
+/* ---- узкие телефоны (≤379px) ---- */
+@media (max-width:379.98px){
+.trc-cta .bb-arr{display:none}
+.trc-cta .bb-btn{padding-right:14px}
+#bb-slider .chat-feed>.chat-msg:nth-child(2){display:none}
+#bb-slider .chat-result-label{font-size:9.5px;letter-spacing:.04em}
+#bb-slider .chat-result-val{font-size:13.5px}
+.bk-dock-main{padding-left:16px;font-size:14.5px}
+.bk-dock-main em{white-space:nowrap;font-size:11.5px}
+.bk-dock-r{gap:6px}
+.bk-dock .bb-ib{width:48px;height:48px}
+}
+.bk-dock-main em{white-space:nowrap}
+@media (max-width:430px){#bb-slider .chat-result-label{font-size:9.5px;letter-spacing:.04em}#bb-slider .chat-result-val{font-size:14px}#bb-slider .chat-result-top{gap:8px}}
+.bbh.is-revealed .w{will-change:auto}
+/* планшеты: услуги сеткой в две колонки, все карточки сразу */
+@media (min-width:600px) and (max-width:1023.98px){
+.sv .sv-rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.sv .sv-rail>.sv-card:nth-child(n+4){display:flex}
+.sv .sv-all{display:none}
+.sv-media{height:200px}
+}
+
+img.lq{background-color:#E9E4DC;background-size:cover;background-position:center;background-repeat:no-repeat}img.lq-02{background-image:url(data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAADwAwCdASoYAA0APvVmqk4qpaOiMAgBUB6JZgCdMoACIlHy6IMwipsAAPQ/T8z/O90fl4sATJNYUxGRRhBX0E0XvNW2pKvEYyce2kCvxaIjxHM3RC+R1g4uN41C+L3E/h4g0V7Q0k9I0HO5Av/IpTtaFKmWJZ/pxr6AAA==)}img.lq-03{background-image:url(data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAQBACdASoYAA0APvVmq06qpaQiMAgBUB6JZACdMoACh4XLc1z+CniYaAD+weRQR+sIXSgZMoJTEaO3EKuQRsfdzqEOl8yhR4MCVVim9NyiddV73vZdna596cKyp3Mah/HiJ/BYBC4Fe9bmDEPjtGYJJafAAA==)}img.lq-04{background-image:url(data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAACQBACdASoYAA0APvVmq06qpaQiMAgBUB6JYgCdMoRwACnJsrwYg9GNimutygAA/afNo4hu7IS/VtyjcQxjVybXMCNVhNT4Li1Rofs2Mk1oRIJC5NK2TLUajY1s5ssZXBn2A741/3nbyC5seVGQBRAS9ObYHIQRSAA=)}img.lq-05{background-image:url(data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAQBACdASoYAA0APvVmq04qpaOiMAgBUB6JZACdMoACLsp3taZt9cFgmAD0P0/M/zlCpoJoaJ6d20Elw7e4XDxdu8ixgq9+LW1Aox2zcpEAGEpDtYA7asCjFFwH0cSJp7B6AbQhkENKsy3EnLLir1Xjy3n/pfQAAAA=)}img.lq-08{background-image:url(data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAACwAwCdASoYAA0APvVkq04qpaOiMAgBUB6JQBOgBCk33aLD+FwgAADOBpePy3oJpuHrZVwBbJ5KhAR1HXKSwF5OBpBmvvXblzkVAaIm1dxQ+9ajf3++nUlZu8kDVmIs6uZ/Zgsle4t3o3NnSWIqRbHQAAA=)}img.lq-09{background-image:url(data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAQBACdASoYAA0APvVmq04qpaOiMAgBUB6JQBOg7wAMyxT0w5+Z9xoqAAD9Ribd4Z9ZzzeEeNh0d9uHse/kScTDVHcjSqwTpuCXbmEACPi+bs+/nZmoRj7yE4+DE6y5m8NLu/AA)}img.lq-10{background-image:url(data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADQAwCdASoYAA0APvVkqk4qpaOiMAgBUB6JQBYdg8S2eNCuPvp2LLAA/UcWf6lTjSxDQpTNKXGEXM/pIChrgfgsJIr0RWkQ+qVfW2RjEKEHh/Tk0e9yp3kLuYT0WV0Lw2/EQAAA)}img.lq-11{background-image:url(data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADwAwCdASoYAA0APvVmqk4qpaOiMAgBUB6JQBOgA42LrOsgBA016kAAAPwxdWfPtsdtvyQJ1Dz3nn2Fdi+UYnWy2pMNDFRaT0OzpE6iImAxl2QTEo5MkBxejXA/dc2/gAA=)}img.lq-12{background-image:url(data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAwBACdASoYAA0APvVoq06qpiOiMAgBUB6JZACdMoRwACA2c6JQqpUcBwAA/r5kZGM3ekL/AHmTQ3Xe/T/vixYrHKawKtX0UzH45tvg/3B9vD4PR4ZNFXbJuvQ0HOqb7yTp8y4XJCRKdbKKXAA=)}img.lq-15{background-image:url(data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADwAwCdASoYAA0APvVkq04qpaQiMAgBUB6JYgCdACPoGRJSZlOfDCfIAP7dnmviwTD6m38ieEFNAPC24nsarc2Q2mAeLAJ9qDBiPnhUF2+KD6XJWaG5tFzyOBM0ZEyZIHzGaanisbByUyFwAAA=)}img.lq-16{background-image:url(data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAACQBACdASoYABgAPvVuslCqpiSiqAqpUB6JQBOgASIR24AJUny78PgTslFPWkAA9vQf8yrD2CZBHHU+CHCDKRBewajKOuFssycGW2w/uRgVces8vy26D+XzaWe/wKFIa0Ci6m3D0FTjwOOMcGzaaqQ7CaGJvpJETev8oD8wCvD/jWVcRnZIKAAA)}img.lq-17{background-image:url(data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAQBQCdASoYABgAPvFeqU4ppKOiN/VYATAeCWIAnQAMdlCMa5W4gpEswepTGSMNt8OAAP6e1i0CarAIlrgEu7MWLwdNrwWwFvcsTpytJpJeMLm6A6ut6XCNlFUTlg0g9OeLOszSGS0jv9oZ5yedUTk/6a1zueCrEcoTDOoaHBrM6/oXN+YAAA==)}img.lq-18{background-image:url(data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAQBQCdASoYABgAPvVwrE+qpqQiMBgIAVAeiWgAnTLMASZMLNm3ShXxUb67Fdq2ggP4ALzJOogyXgp1NE+ExfReDJ6kfOA9PVfecdLeCesGI7bA9aBBAebm8x3yH0pgdinSRZYvW2e7O0p0sIMhFRX6dPKV9I79gk60YVgDB1o3ZY7h3TAAAA==)}img.lq-19{background-image:url(data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAABQBQCdASoYABgAPvVysFKqpqSiqAgBUB6JQBYj5oYAAeoj71UPGgHraQj1V75W8mItU9gA/u6hLMyZ4Ehf0wlp5sNV56hVyf4IySvyfVS4mx0tMFmFtb3tO8IB30Oykmf3xOr6tyCtmOrEOiv4cOwHpVskH1RLas1xDvhpsDNiomR5SmqsEIqhI7gAAA==)}img.lq-20{background-image:url(data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAABQBQCdASoYABgAPvVurVGqpiQiqAqpUB6JZgCxHoABqgR04rQTpD2Pw5o6Jj+fBzSXVAAA/vKe6SZgm7lZ7BgeQn87a0spuihjgRyXpmPHLy3znR7r68th2EkQSEMYLLNJsmDl+3uzZRMCxQzXLKZy7OwPLXCaEu0rsF+vJ1yaCL8a60XTy8Ic3/ZyZTKdk1n9qY2X8tK3EAAA)}img.lq-21{background-image:url(data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAQBQCdASoYABgAPvVysFKqpqSiqAgBUB6JYgC7Mt8BoOotj2zcF2IcAjvVO7Lv5b0IAPYwCK0JQaPBtQ9yzDWXWHkJeOkLPoV+X/188T4L5GymMuj29xd5ucr6nC5WwcR2Nyges8BnEkkDP0uAYm5d5+n7zpCbe+4eFZw++fv11525wf/mwj3gCecwAAAA)}img.lq-22{background-image:url(data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAACwAwCdASoYAA0APvVmqk4qpaOiMAgBUB6JYgCdABbVpGLV/sGBIAD+q4tQ71lVZB6hzd++GMPFJGDl3vdQAIDI7whoYtSWh3peA8JYSAa4/0nzVK6VwgyFaVRKdDfng+961mpO7MFF+/WRY9aPGpeioAA=)}
 </style>
 </head>
 <body>
 <div class="bbh-pre" aria-hidden="true">
-<div class="bbh-pre-glow"></div>
 <div class="bbh-pre-in">
-<div class="bbh-pre-logo"><svg class="g" viewBox="0 0 174 37"><path d="M51.4236 29.1006C53.4736 29.1006 56.7232 27.5506 56.7235 26.6006C56.7235 26.3506 56.9237 26.1007 57.1736 26.1006C57.3736 26.1006 57.5742 26.7003 57.5242 27.4502C57.4742 28.7501 57.6238 28.85 59.4735 29C61.2235 29.15 61.3738 29.1 60.6238 28.5C59.824 27.8999 59.7238 26.4993 59.6238 13.9502L59.4735 0L58.324 1.25C57.224 2.4 57.174 2.80078 57.324 7.80078C57.474 12.7505 57.224 14.1503 56.574 12.4004C56.174 11.3004 52.6235 10.4008 50.4735 10.8008C48.1735 11.251 44.9737 14.1004 44.1736 16.4502C43.3737 19.0001 43.8241 23.7999 45.074 25.5C46.724 27.7 49.1237 29.1005 51.4236 29.1006ZM171.223 29.1006C173.773 29.1006 173.824 29.0502 173.074 28.2002C172.374 27.4502 172.223 26.1004 172.223 20.6504V14L170.524 12.3008C169.174 10.9508 168.424 10.6006 166.924 10.6006C164.724 10.6006 162.074 12.0003 161.124 13.7002C160.574 14.7002 160.423 13.9004 160.223 7.40039C159.973 0.201447 159.924 0.000463843 159.074 1C158.224 1.9 158.173 3.10078 158.223 14.5508C158.223 22.6006 158.073 27.4506 157.723 28.1006C157.224 29.0504 157.324 29.1006 159.524 29.1006C161.774 29.1006 161.824 29.0501 161.074 28.2002C159.974 27.0002 159.874 17.9004 160.924 15.4004C162.524 11.5504 166.324 10.3004 168.774 12.9004C169.874 14.1002 169.974 14.6008 170.174 20.6504C170.324 26.3004 170.224 27.3004 169.424 28.1504C168.574 29.1003 168.624 29.1006 171.223 29.1006ZM87.3738 28.6006C86.7239 29.0006 88.2737 29.1 93.4734 29C99.3733 28.85 100.724 28.7005 102.174 27.8506C104.974 26.2006 105.973 24.4505 105.973 21.1006C105.973 17.6507 104.874 16.1001 101.274 14.4502L99.074 13.5L100.624 12.8506C102.624 11.9506 103.874 10.0005 103.874 7.60059C103.874 5.15065 102.824 3.50039 100.574 2.40039C98.3741 1.40042 86.6247 1.20031 87.6238 2.2002C88.0738 2.65019 88.2234 6.2504 88.2234 15.4502C88.2234 26.9002 88.1238 28.1006 87.3738 28.6006ZM0.123843 28.5508C-0.425876 29.0507 0.724086 29.15 6.22345 29C13.8233 28.85 15.4739 28.2506 17.6238 25.0508C18.6238 23.6508 18.7738 22.9002 18.6238 20.7002C18.3738 17.6004 16.6238 15.4504 13.574 14.4004L11.7235 13.75L13.574 12.5508C14.8739 11.7508 15.7236 10.7006 16.1736 9.30078C16.7223 7.59414 16.5629 6.99179 15.9236 5.35059C15.3736 4.20059 14.2735 3.05 13.2235 2.5C11.8236 1.7502 10.3729 1.6004 5.47345 1.65039C2.17371 1.6504 -0.225972 1.8002 0.123843 1.9502C1.02384 2.3002 1.02384 27.6008 0.123843 28.5508ZM90.7244 2.00098L94.7742 2.20117C98.4739 2.35117 98.9243 2.50101 100.024 3.75098C101.824 5.85103 101.724 9.55127 99.7742 11.7012C98.4243 13.201 98.0739 13.351 94.5242 13.501L90.7244 13.7012V2.00098ZM3.22443 13.6006V2.10059H6.42365C10.3236 2.10059 11.8744 2.65078 12.9744 4.30078C13.9742 5.801 14.0738 9.55089 13.1238 11.0508C12.1238 12.6506 9.62398 13.6005 6.27423 13.6006H3.22443ZM111.473 29.1006C113.373 29.1006 113.774 28.95 113.324 28.5C112.924 28.0997 112.723 25.9002 112.723 21.8008C112.723 16.351 112.824 15.6007 113.874 14.0508C115.324 11.8508 118.174 11.4005 119.424 13.1504C120.274 14.4004 120.524 14.3504 120.824 12.9004C121.024 11.6005 118.824 10.3501 117.124 10.75C115.874 11.1 114.424 12.3007 113.024 14.3506C112.374 15.2506 112.324 15.1002 112.574 12.9502C112.724 11.6503 112.774 10.6006 112.674 10.6006C112.573 10.6509 111.724 11.0511 110.774 11.5508C109.724 12.1008 109.274 12.6008 109.674 12.8008C110.473 13.3014 110.424 27.6971 109.624 28.5C109.174 28.95 109.574 29.1006 111.473 29.1006ZM145.424 28.8008C150.274 30.1008 154.223 28.0005 154.223 24.1006C154.223 21.8506 152.573 20.1506 148.973 18.6006C144.424 16.6507 143.074 14.2505 145.223 12.1006C146.323 11.0006 148.724 10.8004 150.274 11.6504C150.824 11.9006 151.724 12.9003 152.223 13.75L153.223 15.3506V13.7002C153.223 12.3004 152.973 11.9507 151.473 11.3008C146.973 9.45089 142.223 11.6008 142.223 15.5508C142.224 17.1507 144.274 19.1507 147.324 20.6006C151.274 22.5005 152.223 23.4005 152.223 25.4004C152.223 27.5003 150.724 28.6005 147.824 28.6006C145.624 28.6006 143.873 27.4004 142.473 24.9004C142.024 24.1506 141.974 24.4009 142.124 26.0508C142.224 27.1506 142.424 28.1006 142.524 28.1006C142.582 28.1023 143.928 28.402 145.424 28.8008ZM25.4735 27.0508C28.3234 29.5507 33.6236 29.8005 36.6736 27.6006C39.7236 25.4506 41.1736 20.15 39.6736 16.25C38.9234 14.1501 36.2733 11.6505 34.2235 11.1006C31.5237 10.3507 29.6738 10.5005 27.324 11.6504C21.574 14.5004 20.6235 22.7508 25.4735 27.0508ZM75.7234 33.6504C81.8233 36.1503 86.3734 36.7502 88.4734 35.4004C90.1734 34.3004 90.0738 33.5005 88.3738 34.4004C87.5738 34.7504 86.4234 35.1008 85.7234 35.0508C84.1722 35.0503 72.6735 31.4002 72.7234 30.9502C72.9743 29.4987 81.8741 12.0504 82.574 11.6504C83.2737 11.2505 83.0232 11.1504 81.2234 11.1504C79.4737 11.1504 79.1739 11.2504 79.8738 11.6504C80.3238 11.9004 80.7234 12.3508 80.7234 12.5508C80.722 12.7537 79.3228 15.8523 77.6736 19.4004L74.574 25.8008L71.9236 20.5508C68.4736 13.7508 67.8742 12.1008 68.7742 11.5508C69.2238 11.2509 68.4737 11.1006 66.7742 11.1006C64.4742 11.1006 64.174 11.2002 64.824 11.7002C65.2741 12.0504 67.3736 16.0005 69.4734 20.4502C73.173 28.1992 73.3237 28.6003 72.574 29.75C71.8741 30.8 71.5238 30.9502 69.324 30.7002C64.424 30.2502 60.8242 32.7504 63.0242 35.1504C63.7742 36.0002 64.374 36.1502 65.8738 35.9502C67.7739 35.7001 71.2234 33.5 71.2234 32.5C71.2225 32.251 70.4229 32.7013 69.4734 33.5508C67.5237 35.2505 65.8239 35.8502 64.324 35.4004C62.8241 34.9004 62.5236 33.5504 63.7235 32.4004C65.4734 30.6504 69.4736 31.0505 75.7234 33.6504ZM126.324 28.3008C128.674 29.9505 132.624 28.9499 134.674 26.25L135.674 24.8506L135.723 26.9502C135.723 29.1002 135.724 29.1006 137.574 29.1006C139.274 29.1006 139.324 29.0501 138.574 28.2002C137.874 27.4002 137.723 26.0001 137.723 19.2002C137.723 14.7509 137.574 11.1015 137.374 11.1006C136.324 11.1506 134.624 12.5008 135.174 12.8008C135.524 13.051 135.723 15.0005 135.723 18.25C135.723 22.55 135.574 23.6006 134.674 25.1006C133.224 27.4504 132.274 28.0506 130.124 28.1006C128.724 28.1006 128.074 27.8004 127.274 26.8008C126.324 25.6008 126.223 24.8005 126.223 18.3008C126.223 14.3513 126.074 11.1013 125.874 11.1504C124.624 11.2504 122.674 12.5008 123.174 12.8008C123.524 13.051 123.723 15.1507 123.723 18.9004C123.723 25.0504 124.224 26.8508 126.324 28.3008ZM55.7235 26.8008C53.7735 28.4006 50.9238 28.5505 49.1238 27.1006C44.9739 23.9006 45.3239 14.2004 49.6238 11.9004C51.5738 10.8005 53.3243 10.951 55.2742 12.251L56.9735 13.4004L57.2742 25.501L55.7235 26.8008ZM31.4236 28.6006C29.9737 28.6006 29.2234 28.2002 27.7235 26.7002C23.3239 22.3002 24.0238 13.6007 28.9735 11.6006C33.4234 9.75059 37.9736 14.3006 37.9236 20.6006C37.9236 25.6506 35.5236 28.6006 31.4236 28.6006ZM13.0242 27.3506C11.4244 28.4005 5.02526 28.9503 3.97443 28.1006C3.37443 27.6006 3.22443 26.1507 3.22443 20.8008V14.1006H7.12384C11.7238 14.1006 13.924 15.0505 15.324 17.6504C17.074 20.9503 16.0741 25.4005 13.0242 27.3506ZM95.3738 28.501C90.774 28.851 90.7244 28.8007 90.7244 20.8008V14.1006H94.5242C99.224 14.1006 101.174 14.9505 102.724 17.6504C103.574 19.2003 103.774 20.2006 103.574 21.9004C103.124 26.1504 100.724 28.051 95.3738 28.501Z"></path></svg><svg class="f" viewBox="0 0 174 37"><path d="M51.4236 29.1006C53.4736 29.1006 56.7232 27.5506 56.7235 26.6006C56.7235 26.3506 56.9237 26.1007 57.1736 26.1006C57.3736 26.1006 57.5742 26.7003 57.5242 27.4502C57.4742 28.7501 57.6238 28.85 59.4735 29C61.2235 29.15 61.3738 29.1 60.6238 28.5C59.824 27.8999 59.7238 26.4993 59.6238 13.9502L59.4735 0L58.324 1.25C57.224 2.4 57.174 2.80078 57.324 7.80078C57.474 12.7505 57.224 14.1503 56.574 12.4004C56.174 11.3004 52.6235 10.4008 50.4735 10.8008C48.1735 11.251 44.9737 14.1004 44.1736 16.4502C43.3737 19.0001 43.8241 23.7999 45.074 25.5C46.724 27.7 49.1237 29.1005 51.4236 29.1006ZM171.223 29.1006C173.773 29.1006 173.824 29.0502 173.074 28.2002C172.374 27.4502 172.223 26.1004 172.223 20.6504V14L170.524 12.3008C169.174 10.9508 168.424 10.6006 166.924 10.6006C164.724 10.6006 162.074 12.0003 161.124 13.7002C160.574 14.7002 160.423 13.9004 160.223 7.40039C159.973 0.201447 159.924 0.000463843 159.074 1C158.224 1.9 158.173 3.10078 158.223 14.5508C158.223 22.6006 158.073 27.4506 157.723 28.1006C157.224 29.0504 157.324 29.1006 159.524 29.1006C161.774 29.1006 161.824 29.0501 161.074 28.2002C159.974 27.0002 159.874 17.9004 160.924 15.4004C162.524 11.5504 166.324 10.3004 168.774 12.9004C169.874 14.1002 169.974 14.6008 170.174 20.6504C170.324 26.3004 170.224 27.3004 169.424 28.1504C168.574 29.1003 168.624 29.1006 171.223 29.1006ZM87.3738 28.6006C86.7239 29.0006 88.2737 29.1 93.4734 29C99.3733 28.85 100.724 28.7005 102.174 27.8506C104.974 26.2006 105.973 24.4505 105.973 21.1006C105.973 17.6507 104.874 16.1001 101.274 14.4502L99.074 13.5L100.624 12.8506C102.624 11.9506 103.874 10.0005 103.874 7.60059C103.874 5.15065 102.824 3.50039 100.574 2.40039C98.3741 1.40042 86.6247 1.20031 87.6238 2.2002C88.0738 2.65019 88.2234 6.2504 88.2234 15.4502C88.2234 26.9002 88.1238 28.1006 87.3738 28.6006ZM0.123843 28.5508C-0.425876 29.0507 0.724086 29.15 6.22345 29C13.8233 28.85 15.4739 28.2506 17.6238 25.0508C18.6238 23.6508 18.7738 22.9002 18.6238 20.7002C18.3738 17.6004 16.6238 15.4504 13.574 14.4004L11.7235 13.75L13.574 12.5508C14.8739 11.7508 15.7236 10.7006 16.1736 9.30078C16.7223 7.59414 16.5629 6.99179 15.9236 5.35059C15.3736 4.20059 14.2735 3.05 13.2235 2.5C11.8236 1.7502 10.3729 1.6004 5.47345 1.65039C2.17371 1.6504 -0.225972 1.8002 0.123843 1.9502C1.02384 2.3002 1.02384 27.6008 0.123843 28.5508ZM90.7244 2.00098L94.7742 2.20117C98.4739 2.35117 98.9243 2.50101 100.024 3.75098C101.824 5.85103 101.724 9.55127 99.7742 11.7012C98.4243 13.201 98.0739 13.351 94.5242 13.501L90.7244 13.7012V2.00098ZM3.22443 13.6006V2.10059H6.42365C10.3236 2.10059 11.8744 2.65078 12.9744 4.30078C13.9742 5.801 14.0738 9.55089 13.1238 11.0508C12.1238 12.6506 9.62398 13.6005 6.27423 13.6006H3.22443ZM111.473 29.1006C113.373 29.1006 113.774 28.95 113.324 28.5C112.924 28.0997 112.723 25.9002 112.723 21.8008C112.723 16.351 112.824 15.6007 113.874 14.0508C115.324 11.8508 118.174 11.4005 119.424 13.1504C120.274 14.4004 120.524 14.3504 120.824 12.9004C121.024 11.6005 118.824 10.3501 117.124 10.75C115.874 11.1 114.424 12.3007 113.024 14.3506C112.374 15.2506 112.324 15.1002 112.574 12.9502C112.724 11.6503 112.774 10.6006 112.674 10.6006C112.573 10.6509 111.724 11.0511 110.774 11.5508C109.724 12.1008 109.274 12.6008 109.674 12.8008C110.473 13.3014 110.424 27.6971 109.624 28.5C109.174 28.95 109.574 29.1006 111.473 29.1006ZM145.424 28.8008C150.274 30.1008 154.223 28.0005 154.223 24.1006C154.223 21.8506 152.573 20.1506 148.973 18.6006C144.424 16.6507 143.074 14.2505 145.223 12.1006C146.323 11.0006 148.724 10.8004 150.274 11.6504C150.824 11.9006 151.724 12.9003 152.223 13.75L153.223 15.3506V13.7002C153.223 12.3004 152.973 11.9507 151.473 11.3008C146.973 9.45089 142.223 11.6008 142.223 15.5508C142.224 17.1507 144.274 19.1507 147.324 20.6006C151.274 22.5005 152.223 23.4005 152.223 25.4004C152.223 27.5003 150.724 28.6005 147.824 28.6006C145.624 28.6006 143.873 27.4004 142.473 24.9004C142.024 24.1506 141.974 24.4009 142.124 26.0508C142.224 27.1506 142.424 28.1006 142.524 28.1006C142.582 28.1023 143.928 28.402 145.424 28.8008ZM25.4735 27.0508C28.3234 29.5507 33.6236 29.8005 36.6736 27.6006C39.7236 25.4506 41.1736 20.15 39.6736 16.25C38.9234 14.1501 36.2733 11.6505 34.2235 11.1006C31.5237 10.3507 29.6738 10.5005 27.324 11.6504C21.574 14.5004 20.6235 22.7508 25.4735 27.0508ZM75.7234 33.6504C81.8233 36.1503 86.3734 36.7502 88.4734 35.4004C90.1734 34.3004 90.0738 33.5005 88.3738 34.4004C87.5738 34.7504 86.4234 35.1008 85.7234 35.0508C84.1722 35.0503 72.6735 31.4002 72.7234 30.9502C72.9743 29.4987 81.8741 12.0504 82.574 11.6504C83.2737 11.2505 83.0232 11.1504 81.2234 11.1504C79.4737 11.1504 79.1739 11.2504 79.8738 11.6504C80.3238 11.9004 80.7234 12.3508 80.7234 12.5508C80.722 12.7537 79.3228 15.8523 77.6736 19.4004L74.574 25.8008L71.9236 20.5508C68.4736 13.7508 67.8742 12.1008 68.7742 11.5508C69.2238 11.2509 68.4737 11.1006 66.7742 11.1006C64.4742 11.1006 64.174 11.2002 64.824 11.7002C65.2741 12.0504 67.3736 16.0005 69.4734 20.4502C73.173 28.1992 73.3237 28.6003 72.574 29.75C71.8741 30.8 71.5238 30.9502 69.324 30.7002C64.424 30.2502 60.8242 32.7504 63.0242 35.1504C63.7742 36.0002 64.374 36.1502 65.8738 35.9502C67.7739 35.7001 71.2234 33.5 71.2234 32.5C71.2225 32.251 70.4229 32.7013 69.4734 33.5508C67.5237 35.2505 65.8239 35.8502 64.324 35.4004C62.8241 34.9004 62.5236 33.5504 63.7235 32.4004C65.4734 30.6504 69.4736 31.0505 75.7234 33.6504ZM126.324 28.3008C128.674 29.9505 132.624 28.9499 134.674 26.25L135.674 24.8506L135.723 26.9502C135.723 29.1002 135.724 29.1006 137.574 29.1006C139.274 29.1006 139.324 29.0501 138.574 28.2002C137.874 27.4002 137.723 26.0001 137.723 19.2002C137.723 14.7509 137.574 11.1015 137.374 11.1006C136.324 11.1506 134.624 12.5008 135.174 12.8008C135.524 13.051 135.723 15.0005 135.723 18.25C135.723 22.55 135.574 23.6006 134.674 25.1006C133.224 27.4504 132.274 28.0506 130.124 28.1006C128.724 28.1006 128.074 27.8004 127.274 26.8008C126.324 25.6008 126.223 24.8005 126.223 18.3008C126.223 14.3513 126.074 11.1013 125.874 11.1504C124.624 11.2504 122.674 12.5008 123.174 12.8008C123.524 13.051 123.723 15.1507 123.723 18.9004C123.723 25.0504 124.224 26.8508 126.324 28.3008ZM55.7235 26.8008C53.7735 28.4006 50.9238 28.5505 49.1238 27.1006C44.9739 23.9006 45.3239 14.2004 49.6238 11.9004C51.5738 10.8005 53.3243 10.951 55.2742 12.251L56.9735 13.4004L57.2742 25.501L55.7235 26.8008ZM31.4236 28.6006C29.9737 28.6006 29.2234 28.2002 27.7235 26.7002C23.3239 22.3002 24.0238 13.6007 28.9735 11.6006C33.4234 9.75059 37.9736 14.3006 37.9236 20.6006C37.9236 25.6506 35.5236 28.6006 31.4236 28.6006ZM13.0242 27.3506C11.4244 28.4005 5.02526 28.9503 3.97443 28.1006C3.37443 27.6006 3.22443 26.1507 3.22443 20.8008V14.1006H7.12384C11.7238 14.1006 13.924 15.0505 15.324 17.6504C17.074 20.9503 16.0741 25.4005 13.0242 27.3506ZM95.3738 28.501C90.774 28.851 90.7244 28.8007 90.7244 20.8008V14.1006H94.5242C99.224 14.1006 101.174 14.9505 102.724 17.6504C103.574 19.2003 103.774 20.2006 103.574 21.9004C103.124 26.1504 100.724 28.051 95.3738 28.501Z"></path></svg></div>
-<div class="bbh-pre-line"><i></i></div>
+<i class="bbh-pre-sun"></i>
+<svg class="bbh-pre-logo" viewBox="0 0 174 37"><path d="M51.4236 29.1006C53.4736 29.1006 56.7232 27.5506 56.7235 26.6006C56.7235 26.3506 56.9237 26.1007 57.1736 26.1006C57.3736 26.1006 57.5742 26.7003 57.5242 27.4502C57.4742 28.7501 57.6238 28.85 59.4735 29C61.2235 29.15 61.3738 29.1 60.6238 28.5C59.824 27.8999 59.7238 26.4993 59.6238 13.9502L59.4735 0L58.324 1.25C57.224 2.4 57.174 2.80078 57.324 7.80078C57.474 12.7505 57.224 14.1503 56.574 12.4004C56.174 11.3004 52.6235 10.4008 50.4735 10.8008C48.1735 11.251 44.9737 14.1004 44.1736 16.4502C43.3737 19.0001 43.8241 23.7999 45.074 25.5C46.724 27.7 49.1237 29.1005 51.4236 29.1006ZM171.223 29.1006C173.773 29.1006 173.824 29.0502 173.074 28.2002C172.374 27.4502 172.223 26.1004 172.223 20.6504V14L170.524 12.3008C169.174 10.9508 168.424 10.6006 166.924 10.6006C164.724 10.6006 162.074 12.0003 161.124 13.7002C160.574 14.7002 160.423 13.9004 160.223 7.40039C159.973 0.201447 159.924 0.000463843 159.074 1C158.224 1.9 158.173 3.10078 158.223 14.5508C158.223 22.6006 158.073 27.4506 157.723 28.1006C157.224 29.0504 157.324 29.1006 159.524 29.1006C161.774 29.1006 161.824 29.0501 161.074 28.2002C159.974 27.0002 159.874 17.9004 160.924 15.4004C162.524 11.5504 166.324 10.3004 168.774 12.9004C169.874 14.1002 169.974 14.6008 170.174 20.6504C170.324 26.3004 170.224 27.3004 169.424 28.1504C168.574 29.1003 168.624 29.1006 171.223 29.1006ZM87.3738 28.6006C86.7239 29.0006 88.2737 29.1 93.4734 29C99.3733 28.85 100.724 28.7005 102.174 27.8506C104.974 26.2006 105.973 24.4505 105.973 21.1006C105.973 17.6507 104.874 16.1001 101.274 14.4502L99.074 13.5L100.624 12.8506C102.624 11.9506 103.874 10.0005 103.874 7.60059C103.874 5.15065 102.824 3.50039 100.574 2.40039C98.3741 1.40042 86.6247 1.20031 87.6238 2.2002C88.0738 2.65019 88.2234 6.2504 88.2234 15.4502C88.2234 26.9002 88.1238 28.1006 87.3738 28.6006ZM0.123843 28.5508C-0.425876 29.0507 0.724086 29.15 6.22345 29C13.8233 28.85 15.4739 28.2506 17.6238 25.0508C18.6238 23.6508 18.7738 22.9002 18.6238 20.7002C18.3738 17.6004 16.6238 15.4504 13.574 14.4004L11.7235 13.75L13.574 12.5508C14.8739 11.7508 15.7236 10.7006 16.1736 9.30078C16.7223 7.59414 16.5629 6.99179 15.9236 5.35059C15.3736 4.20059 14.2735 3.05 13.2235 2.5C11.8236 1.7502 10.3729 1.6004 5.47345 1.65039C2.17371 1.6504 -0.225972 1.8002 0.123843 1.9502C1.02384 2.3002 1.02384 27.6008 0.123843 28.5508ZM90.7244 2.00098L94.7742 2.20117C98.4739 2.35117 98.9243 2.50101 100.024 3.75098C101.824 5.85103 101.724 9.55127 99.7742 11.7012C98.4243 13.201 98.0739 13.351 94.5242 13.501L90.7244 13.7012V2.00098ZM3.22443 13.6006V2.10059H6.42365C10.3236 2.10059 11.8744 2.65078 12.9744 4.30078C13.9742 5.801 14.0738 9.55089 13.1238 11.0508C12.1238 12.6506 9.62398 13.6005 6.27423 13.6006H3.22443ZM111.473 29.1006C113.373 29.1006 113.774 28.95 113.324 28.5C112.924 28.0997 112.723 25.9002 112.723 21.8008C112.723 16.351 112.824 15.6007 113.874 14.0508C115.324 11.8508 118.174 11.4005 119.424 13.1504C120.274 14.4004 120.524 14.3504 120.824 12.9004C121.024 11.6005 118.824 10.3501 117.124 10.75C115.874 11.1 114.424 12.3007 113.024 14.3506C112.374 15.2506 112.324 15.1002 112.574 12.9502C112.724 11.6503 112.774 10.6006 112.674 10.6006C112.573 10.6509 111.724 11.0511 110.774 11.5508C109.724 12.1008 109.274 12.6008 109.674 12.8008C110.473 13.3014 110.424 27.6971 109.624 28.5C109.174 28.95 109.574 29.1006 111.473 29.1006ZM145.424 28.8008C150.274 30.1008 154.223 28.0005 154.223 24.1006C154.223 21.8506 152.573 20.1506 148.973 18.6006C144.424 16.6507 143.074 14.2505 145.223 12.1006C146.323 11.0006 148.724 10.8004 150.274 11.6504C150.824 11.9006 151.724 12.9003 152.223 13.75L153.223 15.3506V13.7002C153.223 12.3004 152.973 11.9507 151.473 11.3008C146.973 9.45089 142.223 11.6008 142.223 15.5508C142.224 17.1507 144.274 19.1507 147.324 20.6006C151.274 22.5005 152.223 23.4005 152.223 25.4004C152.223 27.5003 150.724 28.6005 147.824 28.6006C145.624 28.6006 143.873 27.4004 142.473 24.9004C142.024 24.1506 141.974 24.4009 142.124 26.0508C142.224 27.1506 142.424 28.1006 142.524 28.1006C142.582 28.1023 143.928 28.402 145.424 28.8008ZM25.4735 27.0508C28.3234 29.5507 33.6236 29.8005 36.6736 27.6006C39.7236 25.4506 41.1736 20.15 39.6736 16.25C38.9234 14.1501 36.2733 11.6505 34.2235 11.1006C31.5237 10.3507 29.6738 10.5005 27.324 11.6504C21.574 14.5004 20.6235 22.7508 25.4735 27.0508ZM75.7234 33.6504C81.8233 36.1503 86.3734 36.7502 88.4734 35.4004C90.1734 34.3004 90.0738 33.5005 88.3738 34.4004C87.5738 34.7504 86.4234 35.1008 85.7234 35.0508C84.1722 35.0503 72.6735 31.4002 72.7234 30.9502C72.9743 29.4987 81.8741 12.0504 82.574 11.6504C83.2737 11.2505 83.0232 11.1504 81.2234 11.1504C79.4737 11.1504 79.1739 11.2504 79.8738 11.6504C80.3238 11.9004 80.7234 12.3508 80.7234 12.5508C80.722 12.7537 79.3228 15.8523 77.6736 19.4004L74.574 25.8008L71.9236 20.5508C68.4736 13.7508 67.8742 12.1008 68.7742 11.5508C69.2238 11.2509 68.4737 11.1006 66.7742 11.1006C64.4742 11.1006 64.174 11.2002 64.824 11.7002C65.2741 12.0504 67.3736 16.0005 69.4734 20.4502C73.173 28.1992 73.3237 28.6003 72.574 29.75C71.8741 30.8 71.5238 30.9502 69.324 30.7002C64.424 30.2502 60.8242 32.7504 63.0242 35.1504C63.7742 36.0002 64.374 36.1502 65.8738 35.9502C67.7739 35.7001 71.2234 33.5 71.2234 32.5C71.2225 32.251 70.4229 32.7013 69.4734 33.5508C67.5237 35.2505 65.8239 35.8502 64.324 35.4004C62.8241 34.9004 62.5236 33.5504 63.7235 32.4004C65.4734 30.6504 69.4736 31.0505 75.7234 33.6504ZM126.324 28.3008C128.674 29.9505 132.624 28.9499 134.674 26.25L135.674 24.8506L135.723 26.9502C135.723 29.1002 135.724 29.1006 137.574 29.1006C139.274 29.1006 139.324 29.0501 138.574 28.2002C137.874 27.4002 137.723 26.0001 137.723 19.2002C137.723 14.7509 137.574 11.1015 137.374 11.1006C136.324 11.1506 134.624 12.5008 135.174 12.8008C135.524 13.051 135.723 15.0005 135.723 18.25C135.723 22.55 135.574 23.6006 134.674 25.1006C133.224 27.4504 132.274 28.0506 130.124 28.1006C128.724 28.1006 128.074 27.8004 127.274 26.8008C126.324 25.6008 126.223 24.8005 126.223 18.3008C126.223 14.3513 126.074 11.1013 125.874 11.1504C124.624 11.2504 122.674 12.5008 123.174 12.8008C123.524 13.051 123.723 15.1507 123.723 18.9004C123.723 25.0504 124.224 26.8508 126.324 28.3008ZM55.7235 26.8008C53.7735 28.4006 50.9238 28.5505 49.1238 27.1006C44.9739 23.9006 45.3239 14.2004 49.6238 11.9004C51.5738 10.8005 53.3243 10.951 55.2742 12.251L56.9735 13.4004L57.2742 25.501L55.7235 26.8008ZM31.4236 28.6006C29.9737 28.6006 29.2234 28.2002 27.7235 26.7002C23.3239 22.3002 24.0238 13.6007 28.9735 11.6006C33.4234 9.75059 37.9736 14.3006 37.9236 20.6006C37.9236 25.6506 35.5236 28.6006 31.4236 28.6006ZM13.0242 27.3506C11.4244 28.4005 5.02526 28.9503 3.97443 28.1006C3.37443 27.6006 3.22443 26.1507 3.22443 20.8008V14.1006H7.12384C11.7238 14.1006 13.924 15.0505 15.324 17.6504C17.074 20.9503 16.0741 25.4005 13.0242 27.3506ZM95.3738 28.501C90.774 28.851 90.7244 28.8007 90.7244 20.8008V14.1006H94.5242C99.224 14.1006 101.174 14.9505 102.724 17.6504C103.574 19.2003 103.774 20.2006 103.574 21.9004C103.124 26.1504 100.724 28.051 95.3738 28.501Z"></path></svg>
 </div>
-<div class="bbh-pre-foot"><span class="bbh-pre-cap">Массаж и SPA<br>Приморский район</span><span class="bbh-pre-num"><b>000</b><small>%</small></span></div>
 </div>
 
 <div class="bb-block bb-block--header" id="bb-header">
@@ -2536,7 +2768,6 @@ section[id],div[id]{scroll-margin-top:96px}
 <main>
 <section id="top" class="bbh" aria-label="BodyBrush — массаж и SPA в Приморском районе">
 <canvas class="bbh-gl" aria-hidden="true"></canvas>
-<div class="bbh-rise" aria-hidden="true"></div>
 <div class="bbh-scrim" aria-hidden="true"></div>
 <div class="bbh-copy">
 <div class="bbh-top">
@@ -2570,13 +2801,13 @@ section[id],div[id]{scroll-margin-top:96px}
 <p class="bb-eyebrow trc-tag">Почему BodyBrush</p>
 <h2 class="trc-title">Один мастер.<br class="m"> Без очередей<br><em>и случайных людей</em></h2>
 <div class="trc-cta">
-<a class="bb-btn bb-btn-light" href="https://2gis.ru/spb/firm/70000001074376820" target="_blank" rel="noopener"><span class="trc-ic" aria-hidden="true"><svg class="bi" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path fill="#19AA1E" d="M0 0h18v18H0z"/><path fill="#FFB919" fill-rule="evenodd" d="M0 0h18v5.906L0 3.094z" clip-rule="evenodd"/><path fill="#82D714" fill-rule="evenodd" d="m0 16.03 18-2.812V18H0z" clip-rule="evenodd"/><path fill="#fff" fill-rule="evenodd" d="m0 2.738 6.283.982A5.05 5.05 0 0 1 9 2.953c1.39 0 2.64.52 3.55 1.435q.172.173.325.361L18 5.55v.712l-4.605-.72c.345.659.525 1.391.527 2.135 0 .964-.216 1.925-.662 2.89l-.013.03-.19.406h-.447c-.925 0-1.538.277-1.94.767-.314.384-.497.904-.558 1.47l-.002.017-.012.13-.008.077q-.035.38-.047.642L18 12.862v.712L0 16.387v-.712l7.966-1.245-.004-.16v-.044l-.002-.024v-.035a14 14 0 0 0-.054-.743l-.006-.057-.01-.099c-.056-.57-.236-1.095-.55-1.485-.397-.494-1.004-.774-1.922-.78h-.476l-.189-.406c-.455-.975-.675-1.946-.675-2.92 0-1.225.497-2.41 1.372-3.29l.076-.074L0 3.45z" clip-rule="evenodd"/><path fill="#0073FA" fill-rule="evenodd" d="M9 3.656c2.513 0 4.218 1.934 4.218 4.02 0 .838-.182 1.71-.609 2.624-2.472 0-3.082 1.77-3.198 2.885l-.008.074q-.058.597-.067.957l-.67.105v-.022q-.014-.532-.072-1.06l-.002-.02c-.107-1.113-.704-2.919-3.201-2.919-.427-.914-.61-1.786-.61-2.623C4.781 5.59 6.487 3.656 9 3.656" clip-rule="evenodd"/></svg></span><span class="trc-l"><span class="trc-d">Открыть карточку</span><span class="trc-m">Карточка</span> в 2ГИС</span><span class="bb-arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></span></a>
-<a class="bb-btn bb-btn-light" href="https://yandex.ru/maps/-/CPSbJD1b" target="_blank" rel="noopener"><span class="trc-ic" aria-hidden="true"><svg class="bi" width="18" height="18" viewBox="4 4 32 32" fill="none" aria-hidden="true"><path fill="#fff" d="M0 0h40v40H0z"/><path fill="#F43" fill-rule="evenodd" d="M20 6C13.814 6 8.8 11.014 8.8 17.2c0 3.092 1.253 5.891 3.279 7.918s6.801 4.961 7.081 8.042c.043.462.377.84.84.84.464 0 .799-.378.84-.84.28-3.08 5.055-6.015 7.081-8.042A11.16 11.16 0 0 0 31.2 17.2C31.2 11.014 26.186 6 20 6" clip-rule="evenodd"/><path fill="#fff" fill-rule="evenodd" d="M20.031 21.163a3.931 3.931 0 1 0 0-7.862 3.931 3.931 0 0 0 0 7.862" clip-rule="evenodd"/></svg></span><span class="trc-l"><span class="trc-d">Открыть карточку</span><span class="trc-m">Карточка</span> в Яндекс Картах</span><span class="bb-arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></span></a>
+<a class="bb-btn bb-btn-light" href="https://2gis.ru/spb/firm/70000001074376820" target="_blank" rel="noopener"><span class="trc-ic" aria-hidden="true"><svg class="bi" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path fill="#19AA1E" d="M0 0h18v18H0z"/><path fill="#FFB919" fill-rule="evenodd" d="M0 0h18v5.906L0 3.094z" clip-rule="evenodd"/><path fill="#82D714" fill-rule="evenodd" d="m0 16.03 18-2.812V18H0z" clip-rule="evenodd"/><path fill="#fff" fill-rule="evenodd" d="m0 2.738 6.283.982A5.05 5.05 0 0 1 9 2.953c1.39 0 2.64.52 3.55 1.435q.172.173.325.361L18 5.55v.712l-4.605-.72c.345.659.525 1.391.527 2.135 0 .964-.216 1.925-.662 2.89l-.013.03-.19.406h-.447c-.925 0-1.538.277-1.94.767-.314.384-.497.904-.558 1.47l-.002.017-.012.13-.008.077q-.035.38-.047.642L18 12.862v.712L0 16.387v-.712l7.966-1.245-.004-.16v-.044l-.002-.024v-.035a14 14 0 0 0-.054-.743l-.006-.057-.01-.099c-.056-.57-.236-1.095-.55-1.485-.397-.494-1.004-.774-1.922-.78h-.476l-.189-.406c-.455-.975-.675-1.946-.675-2.92 0-1.225.497-2.41 1.372-3.29l.076-.074L0 3.45z" clip-rule="evenodd"/><path fill="#0073FA" fill-rule="evenodd" d="M9 3.656c2.513 0 4.218 1.934 4.218 4.02 0 .838-.182 1.71-.609 2.624-2.472 0-3.082 1.77-3.198 2.885l-.008.074q-.058.597-.067.957l-.67.105v-.022q-.014-.532-.072-1.06l-.002-.02c-.107-1.113-.704-2.919-3.201-2.919-.427-.914-.61-1.786-.61-2.623C4.781 5.59 6.487 3.656 9 3.656" clip-rule="evenodd"/></svg></span><span class="trc-l"><span class="trc-d">Открыть карточку в 2ГИС</span><span class="trc-m">2ГИС</span></span><span class="bb-arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></span></a>
+<a class="bb-btn bb-btn-light" href="https://yandex.ru/maps/-/CPSbJD1b" target="_blank" rel="noopener"><span class="trc-ic" aria-hidden="true"><svg class="bi" width="18" height="18" viewBox="4 4 32 32" fill="none" aria-hidden="true"><path fill="#fff" d="M0 0h40v40H0z"/><path fill="#F43" fill-rule="evenodd" d="M20 6C13.814 6 8.8 11.014 8.8 17.2c0 3.092 1.253 5.891 3.279 7.918s6.801 4.961 7.081 8.042c.043.462.377.84.84.84.464 0 .799-.378.84-.84.28-3.08 5.055-6.015 7.081-8.042A11.16 11.16 0 0 0 31.2 17.2C31.2 11.014 26.186 6 20 6" clip-rule="evenodd"/><path fill="#fff" fill-rule="evenodd" d="M20.031 21.163a3.931 3.931 0 1 0 0-7.862 3.931 3.931 0 0 0 0 7.862" clip-rule="evenodd"/></svg></span><span class="trc-l"><span class="trc-d">Открыть карточку в Яндекс Картах</span><span class="trc-m">Яндекс Карты</span></span><span class="bb-arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></span></a>
 </div>
 <div class="trc-stats">
-<div><b>4,8<i class="st"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"></path></svg></i></b><span>средняя оценка<br>в 2ГИС и Яндекс Картах</span></div>
-<div><b>300<i>+</i></b><span>сеансов<br>за прошлый год</span></div>
-<div><b>10<i>+</i></b><span>лет опыта<br>в массаже и SPA</span></div>
+<div><b>4,8<i class="st"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"></path></svg></i></b><span><span class="trc-d">средняя оценка<br>в 2ГИС и Яндекс Картах</span><span class="trc-m">оценка в 2ГИС<br>и Яндекс Картах</span></span></div>
+<div><b>300<i>+</i></b><span><span class="trc-d">сеансов<br>за прошлый год</span><span class="trc-m">сеансов<br>за год</span></span></div>
+<div><b>10<i>+</i></b><span><span class="trc-d">лет опыта<br>в массаже и SPA</span><span class="trc-m">лет<br>опыта</span></span></div>
 </div>
 <div class="trc-cards">
 <article class="trc-card fc-tl">
@@ -2592,7 +2823,7 @@ section[id],div[id]{scroll-margin-top:96px}
 <p class="fc-note"><b>Сб, вс</b> — больше свободных окон</p>
 </article>
 <article class="trc-card fc-bl">
-<div class="fc-prog-row"><span class="fc-thumb"><img decoding="async" src="img/04-480.webp" alt="" loading="lazy"></span><div><p class="fc-k">SPA-ритуал недели</p><p class="fc-prog">«Малиновый закат»</p></div></div>
+<div class="fc-prog-row"><span class="fc-thumb"><img class="lq lq-04" decoding="async" src="img/04-480.webp" alt="" loading="lazy"></span><div><p class="fc-k">SPA-ритуал недели</p><p class="fc-prog">«Малиновый закат»</p></div></div>
 <div class="fc-chips"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>120 мин</span><span class="a">скраб + массаж</span></div>
 </article>
 <article class="trc-card fc-br">
@@ -2616,17 +2847,17 @@ section[id],div[id]{scroll-margin-top:96px}
 <div class="bb-rail ab-rail">
 <article class="bb-card ab-card">
 <div class="bb-photo ab-media">
-<img srcset="img/18-860.webp 860w, img/18-1280.webp 1280w" sizes="(min-width:1024px) 620px, 100vw" decoding="async" src="img/18-860.webp" alt="Кабинет BodyBrush: массажный стол с лепестками и тёплым светом" loading="lazy">
+<img class="lq lq-18" srcset="img/18-860.webp 860w, img/18-1280.webp 1280w" sizes="(min-width:1024px) 620px, 58vw" decoding="async" src="img/18-860.webp" alt="Кабинет BodyBrush: массажный стол с лепестками и тёплым светом" loading="lazy">
 <div class="bb-glass ab-w">
-<div class="ab-status"><span class="ab-live" aria-hidden="true"></span><span>BodyBrush · сейчас открыто</span></div>
-<div class="ab-hr"></div>
+<div class="ab-status ab-x"><span class="ab-live" aria-hidden="true"></span><span>BodyBrush · сейчас открыто</span></div>
+<div class="ab-hr ab-x"></div>
 <div class="ab-row"><span>Сейчас в кабинете</span><b class="ab-you"><span class="ab-you-dot" aria-hidden="true"></span>Только вы</b></div>
 </div>
 </div>
 <div class="ab-body">
 <p class="ab-tag">Уединение</p>
 <h3>Никого, кроме вас</h3>
-<p>Отдельный кабинет, без потока и общих зон. Между сеансами — пауза, чтобы вы не пересекались ни с кем.</p>
+<p class="ab-p"><span class="t-d">Отдельный кабинет, без потока и общих зон. Между сеансами — пауза, чтобы вы не пересекались ни с кем.</span><span class="t-m">Отдельный кабинет без общих зон. Между сеансами — пауза.</span></p>
 </div>
 </article>
 <article class="ab-card ab-feat" aria-roledescription="слайдер" aria-label="Примеры ритуалов">
@@ -2646,24 +2877,24 @@ section[id],div[id]{scroll-margin-top:96px}
 <div class="ab-body">
 <p class="ab-tag">Индивидуальный подход</p>
 <h3>Ритуал под ваш запрос</h3>
-<p>Перед каждым сеансом — короткая беседа. Ритуал собирается из авторских техник под ваше состояние сегодня.</p>
+<p class="ab-p"><span class="t-d">Перед каждым сеансом — короткая беседа. Ритуал собирается из авторских техник под ваше состояние сегодня.</span><span class="t-m">Перед сеансом — короткая беседа. Ритуал собирается под ваше состояние.</span></p>
 </div>
 </article>
 <article class="bb-card ab-card">
 <div class="bb-photo ab-media">
-<img srcset="img/15-860.webp 860w, img/15-1280.webp 1280w" sizes="(min-width:1024px) 620px, 100vw" decoding="async" src="img/15-860.webp" alt="Чайная зона со свечами" loading="lazy">
+<img class="lq lq-15" srcset="img/15-860.webp 860w, img/15-1280.webp 1280w" sizes="(min-width:1024px) 620px, 58vw" decoding="async" src="img/15-860.webp" alt="Чайная зона со свечами" loading="lazy">
 <div class="bb-glass ab-w ab-tl">
 <div class="ab-tl-top"><span>00:00</span><b>сейчас · <span data-tl="min">0</span> мин</b><span>1:30</span></div>
 <div class="ab-track"><i data-tl="bar"></i></div>
 <div class="ab-ph"><span data-ph="0">встреча</span><span data-ph="1">ритуал</span><span data-ph="2">пробуждение</span><span data-ph="3">чай</span></div>
-<div class="ab-hr"></div>
-<div class="ab-sound"><span>Звук сейчас</span><span class="ab-snd"><b class="ab-sw" data-tl="snd">Разговор</b><span class="ab-wave" aria-hidden="true"><i style="--h:6px"></i><i style="--h:12px"></i><i style="--h:8px"></i><i style="--h:14px"></i><i style="--h:5px"></i><i style="--h:10px"></i></span></span></div>
+<div class="ab-hr ab-x"></div>
+<div class="ab-sound ab-x"><span>Звук сейчас</span><span class="ab-snd"><b class="ab-sw" data-tl="snd">Разговор</b><span class="ab-wave" aria-hidden="true"><i style="--h:6px"></i><i style="--h:12px"></i><i style="--h:8px"></i><i style="--h:14px"></i><i style="--h:5px"></i><i style="--h:10px"></i></span></span></div>
 </div>
 </div>
 <div class="ab-body">
 <p class="ab-tag">Спокойствие</p>
 <h3>Ничего не торопит</h3>
-<p>Каждая фаза занимает столько, сколько нужно вам сегодня. Без фоновых разговоров, звонков и ощущения, что в коридоре уже ждут следующего.</p>
+<p class="ab-p"><span class="t-d">Каждая фаза занимает столько, сколько нужно вам сегодня. Без фоновых разговоров, звонков и ощущения, что в коридоре уже ждут следующего.</span><span class="t-m">Каждая фаза длится столько, сколько нужно вам. Никто не ждёт в коридоре.</span></p>
 </div>
 </article>
 </div>
@@ -2677,10 +2908,10 @@ section[id],div[id]{scroll-margin-top:96px}
 <div class="bb-block bb-block--slider" id="bb-slider">
 <section class="section-why" id="ritual" aria-labelledby="ri-title">
 <div class="container">
-<span class="tag anim-rise" style="--d:.05s">Почему BodyBrush</span>
+<span class="tag anim-rise" style="--d:.05s">Как проходит визит</span>
 <header class="section-header">
 <h2 class="section-title anim-rise" id="ri-title" style="--d:.15s">Ритуал, собранный <em>под&nbsp;вас</em></h2>
-<p class="section-lede anim-rise" style="--d:.25s">Каждый сеанс — не просто массаж, а тщательно собранный ритуал. Изучите, из чего складывается ваше посещение BodyBrush.</p>
+<p class="section-lede anim-rise" style="--d:.25s"><b>Каждый сеанс — ритуал, а не просто массаж.</b> <span class="t-d">Изучите, из чего складывается ваше посещение BodyBrush.</span><span class="t-m">Вот из чего складывается ваш визит.</span></p>
 </header>
 <div class="tabs anim-rise" id="riTabs" role="tablist" aria-label="Из чего складывается визит" style="--d:.35s">
 <button class="tab active" type="button" role="tab" id="ri-tab-0" aria-selected="true" aria-controls="ri-panel" data-slide="0"><span class="tab-text">Подбор программы</span><span class="tab-line"><i></i></span></button>
@@ -2698,11 +2929,11 @@ section[id],div[id]{scroll-margin-top:96px}
 </div>
 <div class="slide-right">
 <div class="slide-photos" aria-hidden="true">
-<img srcset="img/20-860.webp 860w, img/20-1280.webp 1280w" sizes="(min-width:1024px) 620px, 100vw" class="is-on" src="img/20-860.webp" alt="" loading="lazy" decoding="async">
-<img srcset="img/02-860.webp 860w, img/02-1280.webp 1280w" sizes="(min-width:1024px) 620px, 100vw" src="img/02-860.webp" alt="" loading="lazy" decoding="async">
-<img srcset="img/19-860.webp 860w, img/19-1280.webp 1280w" sizes="(min-width:1024px) 620px, 100vw" src="img/19-860.webp" alt="" loading="lazy" decoding="async">
-<img srcset="img/16-860.webp 860w, img/16-1280.webp 1280w" sizes="(min-width:1024px) 620px, 100vw" src="img/16-860.webp" alt="" loading="lazy" decoding="async">
-<img srcset="img/22-860.webp 860w, img/22-1280.webp 1280w" sizes="(min-width:1024px) 620px, 100vw" src="img/22-860.webp" alt="" loading="lazy" decoding="async">
+<img srcset="img/20-860.webp 860w, img/20-1280.webp 1280w" sizes="(min-width:1024px) 620px, 58vw" class="is-on lq lq-20" src="img/20-860.webp" alt="" loading="lazy" decoding="async">
+<img class="lq lq-02" srcset="img/02-860.webp 860w, img/02-1280.webp 1280w" sizes="(min-width:1024px) 620px, 58vw" src="img/02-860.webp" alt="" loading="lazy" decoding="async">
+<img class="lq lq-19" srcset="img/19-860.webp 860w, img/19-1280.webp 1280w" sizes="(min-width:1024px) 620px, 58vw" src="img/19-860.webp" alt="" loading="lazy" decoding="async">
+<img class="lq lq-16" srcset="img/16-860.webp 860w, img/16-1280.webp 1280w" sizes="(min-width:1024px) 620px, 58vw" src="img/16-860.webp" alt="" loading="lazy" decoding="async">
+<img class="lq lq-22" srcset="img/22-860.webp 860w, img/22-1280.webp 1280w" sizes="(min-width:1024px) 620px, 58vw" src="img/22-860.webp" alt="" loading="lazy" decoding="async">
 </div>
 <div class="slide-right-overlay"></div>
 <div class="widget-overlay">
@@ -2722,16 +2953,16 @@ section[id],div[id]{scroll-margin-top:96px}
 <div class="bb-head">
 <p class="bb-eyebrow">Подбор ритуала</p>
 <h2 class="bb-h2" id="qz-title">Не знаете, что выбрать? <span class="bb-it">Подберём ритуал</span></h2>
-<p class="bb-lead">Три коротких вопроса — как беседа с мастером перед сеансом. В конце покажем программу, время и стоимость.</p>
+<p class="bb-lead"><b>Три коротких вопроса</b> — как беседа с мастером перед сеансом. <span class="t-d">В конце покажем программу, время и стоимость.</span><span class="t-m">Покажем программу, время и цену.</span></p>
 </div>
 <ul class="qz-meta"><li><span class="qz-mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg></span>3 вопроса</li><li><span class="qz-mi"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg></span>около 30 секунд</li><li><span class="qz-mi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"></rect><path d="M8 3v4M16 3v4M4 10h16"></path></svg></span>запись в один клик</li></ul>
 <figure class="qz-vis" aria-hidden="true">
 <div class="qz-vis-ph">
-<img srcset="img/18-860.webp 860w, img/18-1280.webp 1280w" sizes="(min-width:1024px) 620px, 100vw" decoding="async" class="is-on" data-vis="18" src="img/18-860.webp" alt="" loading="lazy">
-<img srcset="img/12-860.webp 860w, img/12-1280.webp 1280w" sizes="(min-width:1024px) 620px, 100vw" decoding="async" data-vis="12" src="img/12-860.webp" alt="" loading="lazy">
-<img srcset="img/08-860.webp 860w, img/08-1280.webp 1280w" sizes="(min-width:1024px) 620px, 100vw" decoding="async" data-vis="08" src="img/08-860.webp" alt="" loading="lazy">
-<img srcset="img/03-860.webp 860w, img/03-1280.webp 1280w" sizes="(min-width:1024px) 620px, 100vw" decoding="async" data-vis="03" src="img/03-860.webp" alt="" loading="lazy">
-<img srcset="img/16-860.webp 860w, img/16-1280.webp 1280w" sizes="(min-width:1024px) 620px, 100vw" decoding="async" data-vis="16" src="img/16-860.webp" alt="" loading="lazy">
+<img srcset="img/18-860.webp 860w, img/18-1280.webp 1280w" sizes="(min-width:1024px) 620px, 58vw" decoding="async" class="is-on lq lq-18" data-vis="18" src="img/18-860.webp" alt="" loading="lazy">
+<img class="lq lq-12" srcset="img/12-860.webp 860w, img/12-1280.webp 1280w" sizes="(min-width:1024px) 620px, 58vw" decoding="async" data-vis="12" src="img/12-860.webp" alt="" loading="lazy">
+<img class="lq lq-08" srcset="img/08-860.webp 860w, img/08-1280.webp 1280w" sizes="(min-width:1024px) 620px, 58vw" decoding="async" data-vis="08" src="img/08-860.webp" alt="" loading="lazy">
+<img class="lq lq-03" srcset="img/03-860.webp 860w, img/03-1280.webp 1280w" sizes="(min-width:1024px) 620px, 58vw" decoding="async" data-vis="03" src="img/03-860.webp" alt="" loading="lazy">
+<img class="lq lq-16" srcset="img/16-860.webp 860w, img/16-1280.webp 1280w" sizes="(min-width:1024px) 620px, 58vw" decoding="async" data-vis="16" src="img/16-860.webp" alt="" loading="lazy">
 </div>
 <figcaption class="qz-sum bb-glass">
 <div class="qz-sum-h"><span class="qz-sum-st"><i></i><span data-sum="status">Собираем ваш ритуал</span></span><span class="qz-sum-n" data-sum="n">0 / 3</span></div>
@@ -2790,7 +3021,7 @@ section[id],div[id]{scroll-margin-top:96px}
 <div class="qz-view qz-res" data-view="4">
 <p class="qz-res-k" data-r="k">Ваш ритуал</p>
 <div class="qz-res-main">
-<div class="qz-res-ph"><img srcset="img/12-860.webp 860w, img/12-1280.webp 1280w" sizes="(min-width:1024px) 620px, 100vw" decoding="async" data-r="img" src="img/12-860.webp" alt="" loading="lazy"></div>
+<div class="qz-res-ph"><img class="lq lq-12" srcset="img/12-860.webp 860w, img/12-1280.webp 1280w" sizes="(min-width:1024px) 620px, 58vw" decoding="async" data-r="img" src="img/12-860.webp" alt="" loading="lazy"></div>
 <div class="qz-res-tx"><h3 class="qz-res-t" data-r="name" tabindex="-1">Релакс-массаж</h3><p class="qz-res-d" data-r="desc">Снимает напряжение и стресс. Глубокий отдых и перезагрузка.</p></div>
 </div>
 <dl class="qz-lines">
@@ -2822,7 +3053,7 @@ section[id],div[id]{scroll-margin-top:96px}
 <div class="bb-if" data-if="t0">
 <div class="bb-rail sv-rail" data-on-scroll="onRail">
 <article class="bb-card sv-card">
-<div class="bb-photo sv-media"><img srcset="img/08-860.webp 860w, img/08-1280.webp 1280w" sizes="(min-width:1024px) 620px, 100vw" decoding="async" src="img/08-860.webp" alt="Классический массаж спины" loading="lazy"><span class="bb-dur bb-glass"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>60 мин</span></div>
+<div class="bb-photo sv-media"><img class="lq lq-08" srcset="img/08-860.webp 860w, img/08-1280.webp 1280w" sizes="(min-width:1024px) 620px, 58vw" decoding="async" src="img/08-860.webp" alt="Классический массаж спины" loading="lazy"><span class="bb-dur bb-glass"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>60 мин</span></div>
 <div class="sv-body">
 <h3>Классический массаж</h3>
 <p class="sv-desc">Активизирует кровообращение и обменные процессы, поддерживает тонус мышц.</p>
@@ -2831,7 +3062,7 @@ section[id],div[id]{scroll-margin-top:96px}
 </div>
 </article>
 <article class="bb-card sv-card">
-<div class="bb-photo sv-media"><img srcset="img/12-860.webp 860w, img/12-1280.webp 1280w" sizes="(min-width:1024px) 620px, 100vw" decoding="async" src="img/12-860.webp" alt="Релакс-массаж" loading="lazy"><span class="bb-dur bb-glass"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>60 мин</span></div>
+<div class="bb-photo sv-media"><img class="lq lq-12" srcset="img/12-860.webp 860w, img/12-1280.webp 1280w" sizes="(min-width:1024px) 620px, 58vw" decoding="async" src="img/12-860.webp" alt="Релакс-массаж" loading="lazy"><span class="bb-dur bb-glass"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>60 мин</span></div>
 <div class="sv-body">
 <h3>Релакс-массаж</h3>
 <p class="sv-desc">Лимфодренаж, мышечное разминание и работа с подкожно-жировой клетчаткой.</p>
@@ -2849,7 +3080,7 @@ section[id],div[id]{scroll-margin-top:96px}
 </div>
 </article>
 <article class="bb-card sv-card">
-<div class="bb-photo sv-media"><img srcset="img/11-860.webp 860w, img/11-1280.webp 1280w" sizes="(min-width:1024px) 620px, 100vw" decoding="async" src="img/11-860.webp" alt="Массаж стоп" loading="lazy"><span class="bb-dur bb-glass"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>45 мин</span></div>
+<div class="bb-photo sv-media"><img class="lq lq-11" srcset="img/11-860.webp 860w, img/11-1280.webp 1280w" sizes="(min-width:1024px) 620px, 58vw" decoding="async" src="img/11-860.webp" alt="Массаж стоп" loading="lazy"><span class="bb-dur bb-glass"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>45 мин</span></div>
 <div class="sv-body">
 <h3>Антистресс стоп</h3>
 <p class="sv-desc">Массаж стоп для снятия усталости и напряжения после долгого дня.</p>
@@ -2858,7 +3089,7 @@ section[id],div[id]{scroll-margin-top:96px}
 </div>
 </article>
 <article class="bb-card sv-card">
-<div class="bb-photo sv-media"><img srcset="img/09-860.webp 860w, img/09-1280.webp 1280w" sizes="(min-width:1024px) 620px, 100vw" decoding="async" src="img/09-860.webp" alt="Массаж шеи и плеч" loading="lazy"><span class="bb-dur bb-glass"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>30 мин</span></div>
+<div class="bb-photo sv-media"><img class="lq lq-09" srcset="img/09-860.webp 860w, img/09-1280.webp 1280w" sizes="(min-width:1024px) 620px, 58vw" decoding="async" src="img/09-860.webp" alt="Массаж шеи и плеч" loading="lazy"><span class="bb-dur bb-glass"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>30 мин</span></div>
 <div class="sv-body">
 <h3>Массаж спины</h3>
 <p class="sv-desc">Короткий целевой сеанс для снятия напряжения в спине и плечах.</p>
@@ -2867,7 +3098,7 @@ section[id],div[id]{scroll-margin-top:96px}
 </div>
 </article>
 <article class="bb-card sv-card">
-<div class="bb-photo sv-media"><img srcset="img/03-860.webp 860w, img/03-1280.webp 1280w" sizes="(min-width:1024px) 620px, 100vw" decoding="async" src="img/03-860.webp" alt="Массаж лица" loading="lazy"><span class="bb-dur bb-glass"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>60 мин</span></div>
+<div class="bb-photo sv-media"><img class="lq lq-03" srcset="img/03-860.webp 860w, img/03-1280.webp 1280w" sizes="(min-width:1024px) 620px, 58vw" decoding="async" src="img/03-860.webp" alt="Массаж лица" loading="lazy"><span class="bb-dur bb-glass"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>60 мин</span></div>
 <div class="sv-body">
 <h3>Массаж лица</h3>
 <p class="sv-desc">Моделирующий массаж для тонуса кожи, контуров лица и борьбы со старением.</p>
@@ -2880,12 +3111,12 @@ section[id],div[id]{scroll-margin-top:96px}
 <div class="bb-segs" aria-hidden="true"><i class="on" data-tpl-class="[[m0]]"></i><i class="" data-tpl-class="[[m1]]"></i><i class="" data-tpl-class="[[m2]]"></i><i class="" data-tpl-class="[[m3]]"></i><i class="" data-tpl-class="[[m4]]"></i><i class="" data-tpl-class="[[m5]]"></i></div>
 <span class="bb-count"><span data-bind="mc">01</span> / 06</span>
 </div>
-<div class="sv-all"><a class="bb-btn bb-btn-light" href="#services">Все 6 видов массажа<span class="bb-arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></span></a></div>
+<div class="sv-all"><a class="bb-btn bb-btn-light" href="#services"><span class="sv-all-l">Все 6 видов массажа</span><span class="bb-arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></span></a></div>
 </div>
 <div class="bb-if" data-if="t1" hidden>
 <div class="bb-rail sv-rail" data-on-scroll="onRail">
 <article class="bb-card sv-card">
-<div class="bb-photo sv-media"><img srcset="img/10-860.webp 860w, img/10-1280.webp 1280w" sizes="(min-width:1024px) 620px, 100vw" decoding="async" src="img/10-860.webp" alt="SPA-уход за лицом" loading="lazy"><span class="bb-dur bb-glass"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>60 мин</span></div>
+<div class="bb-photo sv-media"><img class="lq lq-10" srcset="img/10-860.webp 860w, img/10-1280.webp 1280w" sizes="(min-width:1024px) 620px, 58vw" decoding="async" src="img/10-860.webp" alt="SPA-уход за лицом" loading="lazy"><span class="bb-dur bb-glass"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>60 мин</span></div>
 <div class="sv-body">
 <h3>SPA-уход за лицом</h3>
 <p class="sv-desc">Бережная пластика лица и шеи косметикой «Виватон» — без скальпеля и тянущих движений. Возвращает свежесть, тонизирует и обновляет даже уставшую кожу.</p>
@@ -2894,7 +3125,7 @@ section[id],div[id]{scroll-margin-top:96px}
 </div>
 </article>
 <article class="bb-card sv-card">
-<div class="bb-photo sv-media"><img srcset="img/05-860.webp 860w, img/05-1280.webp 1280w" sizes="(min-width:1024px) 620px, 100vw" decoding="async" src="img/05-860.webp" alt="SPA-уход за телом: скраб и обёртывание" loading="lazy"><span class="bb-dur bb-glass"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>90 мин</span></div>
+<div class="bb-photo sv-media"><img class="lq lq-05" srcset="img/05-860.webp 860w, img/05-1280.webp 1280w" sizes="(min-width:1024px) 620px, 58vw" decoding="async" src="img/05-860.webp" alt="SPA-уход за телом: скраб и обёртывание" loading="lazy"><span class="bb-dur bb-glass"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>90 мин</span></div>
 <div class="sv-body">
 <h3>SPA-уход за телом</h3>
 <p class="sv-desc">Полноценный ритуал из четырёх этапов: скраб готовит кожу, обёртывание на выбор работает с её состоянием, массаж снимает напряжение, тёплый душ и травяной чай завершают сеанс.</p>
@@ -2903,7 +3134,7 @@ section[id],div[id]{scroll-margin-top:96px}
 </div>
 </article>
 <article class="bb-card sv-card">
-<div class="bb-photo sv-media"><img srcset="img/04-860.webp 860w, img/04-1280.webp 1280w" sizes="(min-width:1024px) 620px, 100vw" decoding="async" src="img/04-860.webp" alt="Малиновое скрабирование" loading="lazy"><span class="bb-dur bb-glass"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>120 мин</span></div>
+<div class="bb-photo sv-media"><img class="lq lq-04" srcset="img/04-860.webp 860w, img/04-1280.webp 1280w" sizes="(min-width:1024px) 620px, 58vw" decoding="async" src="img/04-860.webp" alt="Малиновое скрабирование" loading="lazy"><span class="bb-dur bb-glass"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>120 мин</span></div>
 <div class="sv-body">
 <h3>Малиновый закат</h3>
 <p class="sv-desc">Двухчасовое путешествие в ягодных нотах: ароматерапия, мягкое малиновое скрабирование и японский массаж лица KO BI DO.</p>
@@ -2912,7 +3143,7 @@ section[id],div[id]{scroll-margin-top:96px}
 </div>
 </article>
 <article class="bb-card sv-card">
-<div class="bb-photo sv-media"><img srcset="img/02-860.webp 860w, img/02-1280.webp 1280w" sizes="(min-width:1024px) 620px, 100vw" decoding="async" src="img/02-860.webp" alt="Массаж на кокосовом масле" loading="lazy"><span class="bb-dur bb-glass"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>120 мин</span></div>
+<div class="bb-photo sv-media"><img class="lq lq-02" srcset="img/02-860.webp 860w, img/02-1280.webp 1280w" sizes="(min-width:1024px) 620px, 58vw" decoding="async" src="img/02-860.webp" alt="Массаж на кокосовом масле" loading="lazy"><span class="bb-dur bb-glass"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>120 мин</span></div>
 <div class="sv-body">
 <h3>Тропический шёлк</h3>
 <p class="sv-desc">Премиальный ритуал на тёплом кокосовом масле с ароматом тропиков. Скрабирование, массаж тела и лица возвращают коже шелковистость, а телу — ощущение полной перезагрузки.</p>
@@ -2925,11 +3156,11 @@ section[id],div[id]{scroll-margin-top:96px}
 <div class="bb-segs" aria-hidden="true"><i class="on" data-tpl-class="[[m0]]"></i><i class="" data-tpl-class="[[m1]]"></i><i class="" data-tpl-class="[[m2]]"></i><i class="" data-tpl-class="[[m3]]"></i></div>
 <span class="bb-count"><span data-bind="mc">01</span> / 04</span>
 </div>
-<div class="sv-all"><a class="bb-btn bb-btn-light" href="#services">Все SPA-программы<span class="bb-arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></span></a></div>
+<div class="sv-all"><a class="bb-btn bb-btn-light" href="#services"><span class="sv-all-l">Все 4 SPA-программы</span><span class="bb-arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></span></a></div>
 </div>
 <div class="bb-if" data-if="t2" hidden>
 <article class="bb-card vv" style="margin-top: 16px">
-<div class="bb-photo"><img srcset="img/21-860.webp 860w, img/21-1280.webp 1280w" sizes="(min-width:1024px) 620px, 100vw" decoding="async" src="img/21-860.webp" alt="Косметика Виватон и лепестки роз" loading="lazy"><span class="bb-dur bb-glass"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>120 мин</span></div>
+<div class="bb-photo"><img class="lq lq-21" srcset="img/21-860.webp 860w, img/21-1280.webp 1280w" sizes="(min-width:1024px) 620px, 58vw" decoding="async" src="img/21-860.webp" alt="Косметика Виватон и лепестки роз" loading="lazy"><span class="bb-dur bb-glass"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>120 мин</span></div>
 <div class="vv-body">
 <p class="vv-k">Авторская методика</p>
 <h3>Сеанс Виватон</h3>
@@ -3047,8 +3278,8 @@ section[id],div[id]{scroll-margin-top:96px}
       </span>
       <h2 class="reviews-title anim-rise" id="rv-title" style="--d: 0.15s">Что <em>говорят</em> гости</h2>
       <p class="reviews-desc anim-rise" style="--d: 0.25s">
-        Не редактируем, не подбираем.<br>
-        Все отзывы — в <strong>Яндекс.Картах</strong> и <strong>2ГИС</strong>, можно проверить.
+        <strong>Не редактируем и не подбираем.</strong><br>
+        Все отзывы — в Яндекс Картах и 2ГИС, можно проверить.
       </p>
     </div>
 
@@ -3273,7 +3504,7 @@ section[id],div[id]{scroll-margin-top:96px}
 <div class="bb-head">
 <p class="bb-eyebrow">FAQ</p>
 <h2 class="bb-h2" id="fq-title">Вопросы, которые <span class="bb-it">обычно задают</span></h2>
-<p class="bb-lead">Перед первым визитом нормально хотеть всё прояснить. Собрали то, что спрашивают чаще всего.</p>
+<p class="bb-lead"><b>Перед первым визитом нормально хотеть всё прояснить.</b> Собрали то, что спрашивают чаще всего.</p>
 </div>
 <div class="bb-card fq-list">
 <div class="fq-item is-open" data-tpl-class="fq-item [[f0]]">
@@ -3319,7 +3550,7 @@ section[id],div[id]{scroll-margin-top:96px}
 <div class="bb-head">
 <p class="bb-eyebrow">Как нас найти</p>
 <h2 class="bb-h2" id="ct-title">Как <span class="bb-it">нас</span> найти</h2>
-<p class="bb-lead ct-lead">15 минут пешком от метро <em>Чёрная речка</em> или 20 — от <em>Пионерской</em>. Отдельный кабинет в апарт-отеле ZOOM, один мастер, никаких лишних встреч в коридорах.</p>
+<p class="bb-lead ct-lead"><b>15 минут пешком от метро «Чёрная речка»</b> <span class="t-d">или 20 — от «Пионерской». Отдельный кабинет в апарт-отеле ZOOM, один мастер, никаких лишних встреч в коридорах.</span><span class="t-m">или 20 — от «Пионерской». Отдельный кабинет в апарт-отеле ZOOM.</span></p>
 </div>
 <div class="ct-map">
 <div class="ct-map-in"><img decoding="async" src="img/map-v4.webp" alt="Карта: BodyBrush на ул. Матроса Железняка, 2 и метро Чёрная речка" loading="lazy"><span class="ct-pin"><i></i>BodyBrush</span><span class="ct-pin m"><i></i>м. Чёрная речка</span></div>
@@ -3346,12 +3577,12 @@ section[id],div[id]{scroll-margin-top:96px}
 <p>Тёплый свет, отдельный душ, тишина. <span>Только вы и мастер — без общего зала</span></p>
 <div class="ct-sl" aria-roledescription="карусель" aria-label="Фотографии кабинета">
 <div class="ct-strip">
-<div class="bb-photo"><img srcset="img/19-860.webp 860w, img/19-1280.webp 1280w" sizes="(min-width:1024px) 620px, 100vw" decoding="async" src="img/19-860.webp" alt="Кабинет со свечами" loading="lazy"></div>
-<div class="bb-photo"><img srcset="img/18-860.webp 860w, img/18-1280.webp 1280w" sizes="(min-width:1024px) 620px, 100vw" decoding="async" src="img/18-860.webp" alt="Массажный стол с лепестками" loading="lazy"></div>
-<div class="bb-photo"><img srcset="img/22-860.webp 860w, img/22-1280.webp 1280w" sizes="(min-width:1024px) 620px, 100vw" decoding="async" src="img/22-860.webp" alt="Чайная зона" loading="lazy"></div>
-<div class="bb-photo"><img srcset="img/17-860.webp 860w, img/17-1280.webp 1280w" sizes="(min-width:1024px) 620px, 100vw" decoding="async" src="img/17-860.webp" alt="Декор: Будда и соляная лампа" loading="lazy"></div>
-<div class="bb-photo"><img srcset="img/20-860.webp 860w, img/20-1280.webp 1280w" sizes="(min-width:1024px) 620px, 100vw" decoding="async" src="img/20-860.webp" alt="Будда, чай и косметика для ритуалов" loading="lazy"></div>
-<div class="bb-photo"><img srcset="img/16-860.webp 860w, img/16-1280.webp 1280w" sizes="(min-width:1024px) 620px, 100vw" decoding="async" src="img/16-860.webp" alt="Масло, свеча и лепестки роз" loading="lazy"></div>
+<div class="bb-photo"><img class="lq lq-19" srcset="img/19-860.webp 860w, img/19-1280.webp 1280w" sizes="(min-width:1024px) 620px, 58vw" decoding="async" src="img/19-860.webp" alt="Кабинет со свечами" loading="lazy"></div>
+<div class="bb-photo"><img class="lq lq-18" srcset="img/18-860.webp 860w, img/18-1280.webp 1280w" sizes="(min-width:1024px) 620px, 58vw" decoding="async" src="img/18-860.webp" alt="Массажный стол с лепестками" loading="lazy"></div>
+<div class="bb-photo"><img class="lq lq-22" srcset="img/22-860.webp 860w, img/22-1280.webp 1280w" sizes="(min-width:1024px) 620px, 58vw" decoding="async" src="img/22-860.webp" alt="Чайная зона" loading="lazy"></div>
+<div class="bb-photo"><img class="lq lq-17" srcset="img/17-860.webp 860w, img/17-1280.webp 1280w" sizes="(min-width:1024px) 620px, 58vw" decoding="async" src="img/17-860.webp" alt="Декор: Будда и соляная лампа" loading="lazy"></div>
+<div class="bb-photo"><img class="lq lq-20" srcset="img/20-860.webp 860w, img/20-1280.webp 1280w" sizes="(min-width:1024px) 620px, 58vw" decoding="async" src="img/20-860.webp" alt="Будда, чай и косметика для ритуалов" loading="lazy"></div>
+<div class="bb-photo"><img class="lq lq-16" srcset="img/16-860.webp 860w, img/16-1280.webp 1280w" sizes="(min-width:1024px) 620px, 58vw" decoding="async" src="img/16-860.webp" alt="Масло, свеча и лепестки роз" loading="lazy"></div>
 </div>
 </div>
 <div class="ct-dots" aria-hidden="true"></div>
@@ -3697,827 +3928,358 @@ class BB_Faq extends DCLogic {
 bbMount(document.getElementById('services'), BB_Services, 'services');
 bbMount(document.getElementById('faq'), BB_Faq, 'faq');
 function bootHero(root, cfg) {
+    /* BodyBrush hero engine v5: один полноэкранный шейдер (небо, солнце, кольцо, вода с рябью), без 3D-камней */
     var W = window, D = root.ownerDocument || document, H = D.documentElement;
     var REDUCED = !!(W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches);
     var PX = cfg.prefix || 'bbh';
     var q = function (s) { return root.querySelector(s.replace(/\.bbh-/g, '.' + PX + '-')); };
     var canvas = q('.bbh-gl');
-    var box = q('.bbh-rise');
-    var pre = cfg.preloader === false ? null : (q('.bbh-pre') || D.querySelector('.' + PX + '-pre'));
-    var pq = function (s) { return pre ? pre.querySelector(s.replace(/\.bbh-/g, '.' + PX + '-')) : null; };
-    var preIn = pq('.bbh-pre-in'), preNum = pq('.bbh-pre-num b'), preFoot = pq('.bbh-pre-foot');
-    var copyTop = q('.bbh-top'), copyBot = q('.bbh-bottom');
+    var pre = cfg.preloader === false ? null : D.querySelector('.' + PX + '-pre');
     var SCENE = cfg.scene || null;
-    var WANT_STONES = cfg.stones !== false && !!box;
     var alive = true, raf = 0, inView = true, docVis = !D.hidden;
     var mqD = W.matchMedia ? W.matchMedia('(min-width: 1024px)') : null;
     var isMob = function () { return typeof cfg.mobile === 'boolean' ? cfg.mobile : (mqD ? !mqD.matches : (root.clientWidth || W.innerWidth) < 1024); };
     var offs = [];
-    var on = function (el, ev, fn, o) {
-      if (!el) return;
-      el.addEventListener(ev, fn, o);
-      offs.push(function () { el.removeEventListener(ev, fn, o); });
-    };
-
-    var active = new Set();
-    var spring = function (v, c, cb) {
-      var s = { x: v, v: 0, to: v, k: c.k, f: c.f, p: c.p || 0.001, cb: cb, done: null };
-      s.set = function (to, done) { s.to = to; s.done = done || null; active.add(s); };
-      s.jump = function (x) { s.x = s.to = x; s.v = 0; if (cb) cb(x); };
-      return s;
-    };
-    var stepSprings = function (dt) {
-      active.forEach(function (s) {
-        var n = Math.ceil(dt);
-        for (var i = 0; i < n; i++) {
-          var a = -s.k * 1e-6 * (s.x - s.to) - s.f * 1e-3 * s.v;
-          s.v += a; s.x += s.v;
-        }
-        var fin = Math.abs(s.x - s.to) < s.p && Math.abs(s.v) < s.p * 0.01;
-        if (fin) { s.x = s.to; s.v = 0; }
-        if (s.cb) s.cb(s.x);
-        if (fin) { active.delete(s); var d = s.done; s.done = null; if (d) d(); }
-      });
-    };
+    var on = function (el, ev, fn, o) { if (!el) return; el.addEventListener(ev, fn, o); offs.push(function () { el.removeEventListener(ev, fn, o); }); };
 
     var COL = {
-      skyTop: '#020D07', skyMid: '#0A2717', skyHorizon: '#2A5936', sun: '#F4C878', cloudLit: '#44805A',
-      cloudDark: '#03110A', waterDeep: '#010704', goldLight: '#EACB8E', goldDark: '#3A2A12',
-      aurora: '#1FA36B', mist: '#6F8F62', ambSky: '#0E2A1C', ambGnd: '#030A06'
+      skyTop: '#020D07', skyMid: '#0A2717', skyHorizon: '#2A5936', sun: '#F4C878', waterDeep: '#010704',
+      goldLight: '#EACB8E', goldDark: '#3A2A12', aurora: '#1FA36B', mist: '#6F8F62'
     };
     var P = {
-      horizon: 0.435, sunX: 0.5, sunY: 0.39, sunGlow: 0.25, sunBright: 1.25,
-      cloudScale: 3.0, cloudSpeed: 0.045, cloudCover: 0.24, cloudSoft: 0.55, cloudOpacity: 0.24,
-      ringX: 0.5, tube: 0.0038, goldSpec: 2.0, goldRim: 1.5, ringOn: 1,
+      horizon: 0.42, sunX: 0.5, sunY: 0.375, sunGlow: 0.22, sunBright: 1.25, glowMix: 0.5,
+      ringX: 0.5, ringR: 0.2, tube: 0.0036, goldSpec: 2.0, goldRim: 1.5, ring: 1,
       camHeight: 0.1, waveScale: 1.8, waveDetail: 0.92, waveSpeed: 0.42, waveAmp: 0.028, stretch: 0.6,
-      edgePos: 0.035, edgeSoft: 0.005, ripFreq: 48, ripDecay: 2.2, ripSize: 3.9, ripAmp: 0.54,
-      reflLow: 0.07, reflHigh: 1.0, reflFall: 11, starBright: 0.9, starDensity: 114, starAmount: 0.07,
-      brightness: 1.0, ringR: 0.33, aurora: 0.6, mist: 0.42, glitter: 0.55, flies: 1.0, rays: 0.22, vignette: 0.34
+      edgePos: 0.035, ripFreq: 48, ripDecay: 1.7, ripSize: 3.4, ripAmp: 0.6,
+      reflLow: 0.07, reflHigh: 1.0, reflFall: 11, starBright: 0.9, starDensity: 110, starAmount: 0.07, starSize: 0.14,
+      brightness: 1.0, aurora: 0.6, mist: 0.42, glitter: 0.55, flies: 1.0, rays: 0.22, vignette: 0.34
     };
     if (cfg.params) Object.keys(cfg.params).forEach(function (k) { P[k] = cfg.params[k]; });
-    var coreTo = function () { return cfg.core || (isMob() ? 0.21 : 0.28); };
-    var NR = 16;
+    var coreTo = function () { return cfg.core || (isMob() ? 0.2 : 0.26); };
+    var NR = 10;
 
-    var FS_BG = [
+    var FS = [
       '#ifdef GL_FRAGMENT_PRECISION_HIGH',
       'precision highp float;',
       '#else',
       'precision mediump float;',
       '#endif',
-      '#define NRIP 16',
-      'uniform vec2 uRes; uniform vec2 uMouse;',
-      'uniform vec2 uRipPos[NRIP]; uniform float uRipAge[NRIP];',
-      'uniform float uTime;',
-      'uniform float uHorizon; uniform float uSunX; uniform float uSunY; uniform float uSunGlow; uniform float uSunCore; uniform float uSunBright;',
-      'uniform float uCloudScale; uniform float uCloudSpeed; uniform float uCloudCover; uniform float uCloudSoft; uniform float uCloudOpac;',
-      'uniform float uRingX; uniform float uRingR; uniform float uTube; uniform float uGoldSpec; uniform float uGoldRim; uniform float uRingOn;',
+      '#define NR 10',
+      'uniform vec2 uRes; uniform float uTime; uniform float uBreath;',
+      'uniform vec2 uRipPos[NR]; uniform float uRipAge[NR];',
+      'uniform float uHorizon; uniform float uSunX; uniform float uSunY; uniform float uSunGlow; uniform float uSunCore; uniform float uSunBright; uniform float uGlowMix;',
+      'uniform float uRingX; uniform float uRingR; uniform float uTube; uniform float uRingOn; uniform float uGoldSpec; uniform float uGoldRim;',
       'uniform float uCamH; uniform float uWaveScale; uniform float uWaveDetail; uniform float uWaveSpeed; uniform float uWaveAmp; uniform float uStretch;',
       'uniform float uRipFreq; uniform float uRipDecay; uniform float uRipFalloff; uniform float uRipAmp;',
-      'uniform float uEdgePos; uniform float uEdgeSoft;',
-      'uniform float uReflLow; uniform float uReflHigh; uniform float uReflFall;',
-      'uniform float uStarBright; uniform float uStarDens; uniform float uStarAmt;',
+      'uniform float uEdgePos; uniform float uReflLow; uniform float uReflHigh; uniform float uReflFall;',
+      'uniform float uStarBright; uniform float uStarDens; uniform float uStarAmt; uniform float uStarSize;',
       'uniform float uBright; uniform float uAurora; uniform float uMist; uniform float uGlitter; uniform float uFlies; uniform float uRays; uniform float uVignette;',
-      'uniform vec3 ucSkyTop; uniform vec3 ucSkyMid; uniform vec3 ucSkyHorizon; uniform vec3 ucSun; uniform vec3 ucCloudLit;',
-      'uniform vec3 ucCloudDark; uniform vec3 ucWaterDeep; uniform vec3 ucGoldLight; uniform vec3 ucGoldDark; uniform vec3 ucAurora; uniform vec3 ucMist;',
-      'uniform sampler2D uRefl; uniform float uHasRefl; uniform vec2 uReflTexel;',
+      'uniform vec3 ucSkyTop; uniform vec3 ucSkyMid; uniform vec3 ucSkyHorizon; uniform vec3 ucSun; uniform vec3 ucWaterDeep;',
+      'uniform vec3 ucGoldLight; uniform vec3 ucGoldDark; uniform vec3 ucAurora; uniform vec3 ucMist;',
       'float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }',
       'float noise(vec2 p){ vec2 i = floor(p), f = fract(p);',
       '  float a = hash(i), b = hash(i + vec2(1.0, 0.0)), c = hash(i + vec2(0.0, 1.0)), d = hash(i + vec2(1.0, 1.0));',
       '  vec2 u = f * f * (3.0 - 2.0 * f); return mix(mix(a, b, u.x), mix(c, d, u.x), u.y); }',
-      'float fbm(vec2 p){ float s = 0.0, a = 0.5; for (int i = 0; i < 4; i++){ s += a * noise(p); p = p * 2.02 + vec2(11.3, 7.7); a *= 0.5; } return s; }',
-      'float fbm3(vec2 p){ float s = 0.0, a = 0.5; for (int i = 0; i < 3; i++){ s += a * noise(p); p = p * 2.03 + vec2(5.1, 9.4); a *= 0.5; } return s; }',
-      'float aspect(){ return uRes.x / uRes.y; }',
-      'vec3 worldColor(vec2 uv){',
-      '  float ar = aspect();',
+      'vec3 skyBase(vec2 uv, float ar, out float glow, out float core){',
       '  float st = clamp((uv.y - uHorizon) / max(0.0001, 1.0 - uHorizon), 0.0, 1.0);',
       '  vec3 col = mix(ucSkyHorizon, ucSkyMid, smoothstep(0.0, 0.32, st));',
       '  col = mix(col, ucSkyTop, smoothstep(0.28, 1.0, st));',
-      '  vec2 sun = vec2(uSunX, uSunY); vec2 ds = uv - sun; ds.x *= ar; float sd = length(ds);',
-      '  float g2 = uSunGlow * uSunGlow;',
-      '  float glow = exp(-sd * sd / g2); float halo = exp(-sd * sd / (g2 * 7.0)); float core = exp(-sd * sd / (uSunCore * uSunCore));',
-      '  col = mix(col, ucSun, glow * 0.5); col += ucSun * halo * 0.07; col += ucSun * core * uSunBright;',
-      '  if (uAurora > 0.001) {',
+      '  vec2 ds = uv - vec2(uSunX, uSunY); ds.x *= ar; float sd2 = dot(ds, ds);',
+      '  float g = uSunGlow * (1.0 + 0.045 * uBreath); float g2 = g * g;',
+      '  glow = exp(-sd2 / g2); float halo = exp(-sd2 / (g2 * 7.0)); core = exp(-sd2 / (uSunCore * uSunCore));',
+      '  col = mix(col, ucSun, glow * uGlowMix); col += ucSun * halo * 0.07; col += ucSun * core * uSunBright;',
+      '  return col; }',
+      'vec3 ring(vec2 uv, float ar, vec3 col, float glow, float core){',
+      '  if (uRingOn < 0.002) return col;',
+      '  vec2 dr = uv - vec2(uRingX, uHorizon); dr.x *= ar; float rr = length(dr); float band = abs(rr - uRingR);',
+      '  float aa = max(1.3 / uRes.y, uTube * 0.12); float m = smoothstep(uTube + aa, uTube - aa, band);',
+      '  if (m < 0.001) return col;',
+      '  vec2 rad = dr / max(rr, 1e-4); float a = clamp((rr - uRingR) / uTube, -1.0, 1.0);',
+      '  float rnd = sqrt(max(0.0, 1.0 - a * a)); vec3 N = normalize(vec3(rad * a, rnd + 1e-4));',
+      '  vec3 V = vec3(0.0, 0.0, 1.0); vec3 L = normalize(vec3(normalize(vec2(uSunX, uSunY) - vec2(uRingX, uHorizon) + vec2(0.0, 1e-4)) * 0.9, 0.55));',
+      '  vec3 Rr = reflect(-V, N); float upf = Rr.y;',
+      '  vec3 env = mix(ucWaterDeep * 1.3, ucSkyHorizon, smoothstep(-0.7, 0.15, upf));',
+      '  env = mix(env, ucSkyTop * 1.12, smoothstep(0.15, 0.9, upf)); env = mix(env, ucSun, glow * 0.55);',
+      '  float envLum = dot(env, vec3(0.35, 0.4, 0.25));',
+      '  vec3 gc = mix(ucGoldDark, ucGoldLight, 0.5 + 0.5 * upf) * (0.32 + 1.05 * envLum);',
+      '  vec3 Hh = normalize(L + V); gc += pow(max(0.0, dot(N, Hh)), 110.0) * ucSun * (1.0 + uGoldSpec);',
+      '  gc += pow(1.0 - rnd, 3.0) * mix(ucGoldLight, ucSun, 0.4) * uGoldRim; gc += ucSun * core * 0.5;',
+      '  return mix(col, gc, m * uRingOn); }',
+      'vec3 sky(vec2 uv, float ar){',
+      '  float glow, core; vec3 col = skyBase(uv, ar, glow, core);',
+      '  float above = smoothstep(uHorizon + 0.1, uHorizon + 0.34, uv.y);',
+      '  if (uAurora > 0.001 && above > 0.001) {',
       '    float ax = uv.x * ar;',
-      '    float f = fbm3(vec2(ax * 1.3 + uTime * 0.011, uv.y * 1.1 - uTime * 0.008));',
-      '    float band = 0.76 + 0.06 * sin(ax * 1.6 + uTime * 0.03) + 0.035 * sin(ax * 3.7 - uTime * 0.045) + (f - 0.5) * 0.14;',
-      '    float cur = exp(-pow((uv.y - band) * 6.5, 2.0));',
+      '    float f = noise(vec2(ax * 1.3 + uTime * 0.011, uv.y * 1.1 - uTime * 0.008)) * 0.64 + noise(vec2(ax * 2.7 - uTime * 0.009, uv.y * 2.3 + 3.1)) * 0.36;',
+      '    float bandY = 0.76 + 0.06 * sin(ax * 1.6 + uTime * 0.03) + 0.035 * sin(ax * 3.7 - uTime * 0.045) + (f - 0.5) * 0.14;',
+      '    float cur = exp(-pow((uv.y - bandY) * 6.5, 2.0));',
       '    float streak = 0.5 + 0.5 * sin(ax * 46.0 + f * 11.0 + uTime * 0.15);',
-      '    float a = cur * smoothstep(0.38, 0.78, f) * (0.35 + 0.65 * streak) * smoothstep(uHorizon + 0.1, uHorizon + 0.34, uv.y);',
-      '    col += ucAurora * a * uAurora * (1.0 - glow * 0.85);',
-      '    col += ucAurora * 0.35 * cur * uAurora * 0.25 * smoothstep(uHorizon + 0.1, uHorizon + 0.4, uv.y); }',
+      '    col += ucAurora * cur * smoothstep(0.38, 0.78, f) * (0.35 + 0.65 * streak) * above * uAurora * (1.0 - glow * 0.85);',
+      '    col += ucAurora * 0.0875 * cur * uAurora * above; }',
       '  if (uRays > 0.001) {',
+      '    vec2 ds = uv - vec2(uSunX, uSunY); ds.x *= ar; float sd = length(ds);',
       '    float ang = atan(ds.y, ds.x);',
       '    float r = noise(vec2(ang * 7.0 + 3.0, uTime * 0.03)) * 0.62 + noise(vec2(ang * 19.0 - 5.0, -uTime * 0.05)) * 0.38;',
-      '    float rays = pow(r, 3.0) * smoothstep(uHorizon - 0.005, uHorizon + 0.06, uv.y) * exp(-sd * 2.4) * (1.0 - core);',
-      '    col += ucSun * rays * uRays; }',
-      '  vec2 sp = vec2(uv.x * ar, uv.y) * uStarDens; vec2 scell = floor(sp); float sh = hash(scell);',
+      '    col += ucSun * pow(r, 3.0) * smoothstep(uHorizon - 0.005, uHorizon + 0.06, uv.y) * exp(-sd * 2.4) * (1.0 - core) * uRays; }',
+      '  vec2 sp = vec2(uv.x * ar, uv.y) * uStarDens; vec2 sc = floor(sp); float sh = hash(sc);',
       '  if (sh > 1.0 - uStarAmt) {',
-      '    vec2 sc = vec2(hash(scell + 1.7), hash(scell + 4.3)); float sdist = length(fract(sp) - sc);',
-      '    float tw = 0.55 + 0.45 * sin(uTime * 2.5 + sh * 80.0); float star = smoothstep(0.12, 0.0, sdist) * tw;',
-      '    star *= smoothstep(uHorizon + 0.02, uHorizon + 0.3, uv.y); star *= 1.0 - glow * 0.9;',
-      '    col += star * mix(ucSun, vec3(0.8, 1.0, 0.9), 0.35) * uStarBright; }',
-      '  vec2 cp = vec2(uv.x * ar, uv.y) * uCloudScale; cp += vec2(uTime * uCloudSpeed + uMouse.x * 0.04, -uTime * uCloudSpeed * 0.25);',
-      '  float base = fbm(cp); float form = fbm(cp * 2.1 + base * 1.6);',
-      '  float mask = smoothstep(uCloudCover, uCloudCover + uCloudSoft, base * 0.62 + form * 0.5);',
-      '  mask *= smoothstep(uHorizon - 0.04, uHorizon + 0.16, uv.y);',
-      '  float lit = smoothstep(0.28, 0.82, form); vec3 cloud = mix(ucCloudDark, ucCloudLit, lit);',
-      '  cloud = mix(cloud, ucSun, glow * 0.42 + halo * 0.08); col = mix(col, cloud, mask * uCloudOpac);',
-      '  if (uRingOn > 0.5) {',
-      '  vec2 dr = uv - vec2(uRingX, uHorizon); dr.x *= ar; float rr = length(dr); float band = abs(rr - uRingR);',
-      '  float aa = max(1.3 / uRes.y, uTube * 0.12); float ring = smoothstep(uTube + aa, uTube - aa, band);',
-      '  if (ring > 0.001){',
-      '    vec2 rad = dr / max(rr, 1e-4); float a = clamp((rr - uRingR) / uTube, -1.0, 1.0);',
-      '    float rnd = sqrt(max(0.0, 1.0 - a * a)); vec3 N = normalize(vec3(rad * a, rnd + 1e-4));',
-      '    vec3 V = vec3(0.0, 0.0, 1.0); vec3 L = normalize(vec3(normalize(sun - vec2(uRingX, uHorizon) + vec2(0.0, 1e-4)) * 0.9, 0.55));',
-      '    vec3 Rr = reflect(-V, N); float upf = Rr.y;',
-      '    vec3 env = mix(ucWaterDeep * 1.3, ucSkyHorizon, smoothstep(-0.7, 0.15, upf));',
-      '    env = mix(env, ucSkyTop * 1.12, smoothstep(0.15, 0.9, upf)); env = mix(env, ucSun, glow * 0.55);',
-      '    float envLum = dot(env, vec3(0.35, 0.4, 0.25));',
-      '    vec3 albedo = mix(ucGoldDark, ucGoldLight, 0.5 + 0.5 * upf); vec3 g = albedo * (0.32 + 1.05 * envLum);',
-      '    vec3 Hh = normalize(L + V); float spec = pow(max(0.0, dot(N, Hh)), 110.0); g += spec * ucSun * (1.0 + uGoldSpec);',
-      '    float shn = pow(max(0.0, dot(N, normalize(vec3(0.0, 0.9, 0.7)))), 3.5); g += shn * ucGoldLight * 0.22;',
-      '    g += pow(1.0 - rnd, 3.0) * mix(ucGoldLight, ucSun, 0.4) * uGoldRim; g += ucSun * core * 0.5;',
-      '    col = mix(col, g, ring); } }',
-      '  if (uMist > 0.001) {',
-      '    float m = exp(-pow((uv.y - uHorizon - 0.014) * 15.0, 2.0));',
-      '    float mf = fbm3(vec2(uv.x * ar * 2.4 - uTime * 0.016, uv.y * 10.0 + uTime * 0.012));',
-      '    m *= 0.45 + 0.75 * mf;',
-      '    vec3 mc = mix(ucMist, ucSun * 0.9, clamp(glow * 0.9 + halo * 0.25, 0.0, 1.0));',
-      '    col = mix(col, mc, clamp(m * uMist, 0.0, 1.0)); }',
+      '    vec2 so = vec2(hash(sc + 1.7), hash(sc + 4.3)); float sdd = length(fract(sp) - so);',
+      '    float tw = 0.55 + 0.45 * sin(uTime * 2.5 + sh * 80.0);',
+      '    col += smoothstep(uStarSize, 0.0, sdd) * tw * smoothstep(uHorizon + 0.02, uHorizon + 0.3, uv.y) * (1.0 - glow * 0.9) * mix(ucSun, vec3(0.8, 1.0, 0.9), 0.35) * uStarBright; }',
+      '  col = ring(uv, ar, col, glow, core);',
+      '  float my = uv.y - uHorizon - 0.014;',
+      '  if (uMist > 0.001 && abs(my) < 0.2) {',
+      '    float m = exp(-pow(my * 15.0, 2.0)) * (0.45 + 0.75 * noise(vec2(uv.x * ar * 2.4 - uTime * 0.016, uv.y * 10.0 + uTime * 0.012)));',
+      '    col = mix(col, mix(ucMist, ucSun * 0.9, clamp(glow * 0.9, 0.0, 1.0)), clamp(m * uMist, 0.0, 1.0)); }',
       '  return col; }',
-      'vec2 waterPlane(vec2 uv){ float ar = aspect(); float b = max(uHorizon - uv.y, 0.0008); float wz = uCamH / b; float wx = (uv.x - 0.5) * ar * wz; return vec2(wx, wz); }',
-      'float waterH(vec2 uv){',
-      '  vec2 w = waterPlane(uv); float wx = w.x, wz = w.y; float fade = 1.0 / (1.0 + wz * wz * uWaveDetail);',
-      '  float t = uTime * uWaveSpeed; float s = uWaveScale; float h = 0.0;',
-      '  h += sin((wz * 1.0 + wx * 0.15) * s - t * 1.0) * 0.55;',
-      '  h += sin((wz * 1.9 - wx * 0.40) * s - t * 1.5) * 0.32 * mix(0.5, 1.0, fade);',
-      '  h += sin((wz * 3.3 + wx * 0.85) * s - t * 2.1) * 0.18 * fade;',
-      '  h += (fbm(vec2(wx, wz) * s * 1.3 + vec2(0.0, -t * 0.6)) - 0.5) * 0.8 * fade;',
-      '  for (int i = 0; i < NRIP; i++){',
+      'vec3 water(vec2 uv, float ar){',
+      '  float b = max(uHorizon - uv.y, 0.0008); float depth = max(uHorizon - uv.y, 0.0);',
+      '  float wz = uCamH / b; float wx = (uv.x - 0.5) * ar * wz;',
+      '  float fade = 1.0 / (1.0 + wz * wz * uWaveDetail);',
+      '  float t = uTime * uWaveSpeed; float s = uWaveScale; vec2 g = vec2(0.0);',
+      '  g += cos((wz + wx * 0.15) * s - t) * 0.55 * s * vec2(0.15, 1.0);',
+      '  g += cos((wz * 1.9 - wx * 0.4) * s - t * 1.5) * 0.32 * mix(0.5, 1.0, fade) * s * vec2(-0.4, 1.9);',
+      '  g += cos((wz * 3.3 + wx * 0.85) * s - t * 2.1) * 0.18 * fade * s * vec2(0.85, 3.3);',
+      '  g += cos((wx * 2.7 + wz * 0.6) * s * 1.3 + t * 1.1) * 0.12 * fade * s * 1.3 * vec2(2.7, 0.6);',
+      '  vec2 w = vec2(wx, wz);',
+      '  for (int i = 0; i < NR; i++){',
       '    float age = uRipAge[i]; float env = smoothstep(0.0, 0.35, age) * exp(-age * uRipDecay);',
       '    if (env < 0.002) continue;',
-      '    float dist = length(w - uRipPos[i]); float clr = smoothstep(0.0, 2.5 / uRipFreq, dist);',
-      '    h += sin(dist * uRipFreq - age * uRipDecay * 4.0) * env * exp(-dist * uRipFalloff) * uRipAmp * fade * clr; }',
-      '  return h; }',
-      'vec3 waterColor(vec2 uv, float ar){',
-      '  float depth = max(uHorizon - uv.y, 0.0); float e = 0.0016;',
-      '  float hx = waterH(uv + vec2(e, 0.0)) - waterH(uv - vec2(e, 0.0));',
-      '  float hy = waterH(uv + vec2(0.0, e)) - waterH(uv - vec2(0.0, e));',
-      '  vec2 slope = clamp(vec2(hx, hy) / (2.0 * e), -40.0, 40.0); float amp = uWaveAmp * (depth + 0.02);',
-      '  vec2 ruv; ruv.x = uv.x + slope.x * amp; ruv.y = uHorizon + depth * uStretch + slope.y * amp;',
-      '  vec3 refl = worldColor(ruv);',
-      '  if (uHasRefl > 0.5) {',
-      '    vec2 suv = uv + slope * amp * vec2(0.85, 0.5);',
-      '    vec2 bl = uReflTexel * (1.2 + depth * 70.0);',
-      '    vec4 s = texture2D(uRefl, suv) * 0.36 + texture2D(uRefl, suv + vec2(bl.x, 0.0)) * 0.16 + texture2D(uRefl, suv - vec2(bl.x, 0.0)) * 0.16',
-      '           + texture2D(uRefl, suv + vec2(0.0, bl.y)) * 0.16 + texture2D(uRefl, suv - vec2(0.0, bl.y)) * 0.16;',
-      '    vec3 sc = pow(max(s.rgb, vec3(0.0)), vec3(2.2));',
-      '    refl = mix(refl, sc, clamp(s.a, 0.0, 1.0)); }',
-      '  float fres = mix(uReflLow, uReflHigh, exp(-depth * uReflFall));',
-      '  vec3 col = mix(ucWaterDeep, refl, fres); float lum = dot(refl, vec3(0.299, 0.587, 0.114));',
-      '  col += refl * smoothstep(0.6, 1.05, lum) * 0.6;',
+      '    vec2 d = w - uRipPos[i]; float dist = length(d) + 1e-4;',
+      '    float ph = dist * uRipFreq - age * uRipDecay * 4.0; float ex = exp(-dist * uRipFalloff);',
+      '    float dh = (cos(ph) * uRipFreq - sin(ph) * uRipFalloff) * ex * env * uRipAmp * fade * smoothstep(0.0, 2.5 / uRipFreq, dist);',
+      '    g += dh * d / dist; }',
+      '  float dwz = uCamH / (b * b);',
+      '  vec2 slope = clamp(vec2(g.x * ar * wz, g.x * (uv.x - 0.5) * ar * dwz + g.y * dwz), -40.0, 40.0);',
+      '  float amp = uWaveAmp * (depth + 0.02);',
+      '  vec2 ruv = vec2(uv.x + slope.x * amp, uHorizon + depth * uStretch + slope.y * amp);',
+      '  float glow, core; vec3 refl = skyBase(ruv, ar, glow, core); refl = ring(ruv, ar, refl, glow, core);',
+      '  vec3 col = mix(ucWaterDeep, refl, mix(uReflLow, uReflHigh, exp(-depth * uReflFall)));',
+      '  col += refl * smoothstep(0.6, 1.05, dot(refl, vec3(0.299, 0.587, 0.114))) * 0.6;',
       '  if (uGlitter > 0.001) {',
       '    float px = (uv.x - uSunX) * ar; float wdt = 0.02 + depth * 0.4; float path = exp(-px * px / (wdt * wdt));',
-      '    vec2 w = waterPlane(uv);',
-      '    float s1 = noise(vec2(w.x * 150.0 + slope.x * 0.6, w.y * 26.0 - uTime * 0.9));',
-      '    float s2 = noise(vec2(w.x * 240.0 - uTime * 0.5, w.y * 41.0 + slope.y * 0.4));',
-      '    float glt = pow(s1 * s2, 8.0) * 70.0 * path * smoothstep(0.0, 0.01, depth) * exp(-depth * 9.0);',
-      '    col += ucSun * min(glt, 2.0) * uGlitter; }',
+      '    if (path > 0.01) {',
+      '      float s1 = noise(vec2(wx * 150.0 + slope.x * 0.6, wz * 26.0 - uTime * 0.9));',
+      '      float s2 = noise(vec2(wx * 240.0 - uTime * 0.5, wz * 41.0 + slope.y * 0.4));',
+      '      col += ucSun * min(pow(s1 * s2, 8.0) * 70.0 * path * smoothstep(0.0, 0.01, depth) * exp(-depth * 9.0), 2.0) * uGlitter; } }',
       '  return col; }',
       'vec3 flies(vec2 uv, float ar){',
-      '  vec3 acc = vec3(0.0);',
-      '  vec2 p = vec2(uv.x * ar, uv.y) * 6.5; vec2 cell = floor(p);',
-      '  for (int j = -1; j <= 1; j++) { for (int i = -1; i <= 1; i++) {',
-      '    vec2 c = cell + vec2(float(i), float(j)); float h = hash(c + 17.0);',
-      '    if (h > 0.74) {',
-      '      vec2 o = vec2(hash(c + 3.1), hash(c + 7.7)); float t = uTime * (0.1 + 0.08 * h);',
-      '      vec2 pos = c + 0.5 + 0.38 * vec2(sin(t * 2.0 + o.x * 6.283), cos(t * 1.5 + o.y * 6.283));',
-      '      float d = length(p - pos); float tw = 0.35 + 0.65 * pow(0.5 + 0.5 * sin(uTime * (0.9 + h) + o.x * 20.0), 2.0);',
-      '      acc += ucSun * (exp(-d * d * 900.0) * 1.1 + exp(-d * d * 60.0) * 0.07) * tw; } } }',
       '  float band = smoothstep(uHorizon - 0.34, uHorizon - 0.06, uv.y) * (1.0 - smoothstep(uHorizon + 0.1, uHorizon + 0.36, uv.y));',
-      '  return acc * band; }',
+      '  if (band < 0.001) return vec3(0.0);',
+      '  vec2 p = vec2(uv.x * ar, uv.y) * 6.5; vec2 c = floor(p); float h = hash(c + 17.0);',
+      '  if (h < 0.74) return vec3(0.0);',
+      '  vec2 o = vec2(hash(c + 3.1), hash(c + 7.7)); float t = uTime * (0.1 + 0.08 * h);',
+      '  vec2 pos = c + 0.5 + 0.3 * vec2(sin(t * 2.0 + o.x * 6.283), cos(t * 1.5 + o.y * 6.283));',
+      '  float d = length(p - pos); float tw = 0.35 + 0.65 * pow(0.5 + 0.5 * sin(uTime * (0.9 + h) + o.x * 20.0), 2.0);',
+      '  return ucSun * (exp(-d * d * 900.0) * 1.1 + exp(-d * d * 60.0) * 0.07) * tw * band; }',
       'void main(){',
-      '  vec2 uv = gl_FragCoord.xy / uRes; float ar = aspect();',
-      '  float center = uHorizon - uEdgePos; float soft = max(uEdgeSoft, 0.0005); vec3 col;',
-      '  if (uv.y > center + soft) { col = worldColor(uv); }',
-      '  else if (uv.y < center - soft) { col = waterColor(uv, ar); }',
-      '  else { float wm = smoothstep(center + soft, center - soft, uv.y); col = mix(worldColor(uv), waterColor(uv, ar), wm); }',
-      '  float hl = exp(-abs(uv.y - center) * 60.0); col += hl * ucSun * 0.14 * exp(-pow((uv.x - uSunX) * 2.0, 2.0));',
+      '  vec2 uv = gl_FragCoord.xy / uRes; float ar = uRes.x / uRes.y;',
+      '  float center = uHorizon - uEdgePos; vec3 col;',
+      '  if (uv.y > center + 0.004) col = sky(uv, ar);',
+      '  else if (uv.y < center - 0.004) col = water(uv, ar);',
+      '  else col = mix(sky(uv, ar), water(uv, ar), smoothstep(center + 0.004, center - 0.004, uv.y));',
+      '  col += exp(-abs(uv.y - center) * 60.0) * ucSun * 0.14 * exp(-pow((uv.x - uSunX) * 2.0, 2.0));',
       '  if (uFlies > 0.001) col += flies(uv, ar) * uFlies;',
-      '  vec2 vq = (uv - vec2(0.5, 0.5)) * vec2(ar * 0.62, 1.0); col *= 1.0 - uVignette * smoothstep(0.32, 1.05, length(vq));',
+      '  vec2 vq = (uv - vec2(0.5)) * vec2(ar * 0.62, 1.0); col *= 1.0 - uVignette * smoothstep(0.32, 1.05, length(vq));',
       '  col = max(col * uBright, 0.0);',
-      '  vec3 lo = col * 12.92; vec3 hi = 1.055 * pow(col, vec3(1.0 / 2.4)) - 0.055;',
-      '  gl_FragColor = vec4(mix(lo, hi, step(vec3(0.0031308), col)), 1.0);',
+      '  vec3 o = mix(col * 12.92, 1.055 * pow(col, vec3(1.0 / 2.4)) - 0.055, step(vec3(0.0031308), col));',
+      '  o += (hash(gl_FragCoord.xy + fract(uTime * 7.0) * 17.0) - 0.5) / 255.0;',
+      '  gl_FragColor = vec4(o, 1.0);',
       '}'
     ].join('\n');
-
-    var VS_FULL = 'attribute vec2 p; varying vec2 vUv; void main(){ vUv = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }';
-    var FS_BLIT = [
-      'precision mediump float;',
-      'uniform sampler2D uTex; varying vec2 vUv;',
-      'float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }',
-      'void main(){ vec3 c = texture2D(uTex, vUv).rgb; c += (h(gl_FragCoord.xy) - 0.5) / 255.0; gl_FragColor = vec4(c, 1.0); }'
-    ].join('\n');
-
-    var VS_STONE = [
-      'attribute vec3 aPos; attribute vec3 aNor; attribute vec3 aObj; attribute vec2 aMeta;',
-      'uniform mat4 uProj; uniform mat4 uModel; uniform float uMirror; uniform float uCamH; uniform float uOff[5];',
-      'varying vec3 vW; varying vec3 vN; varying vec3 vO; varying float vAO; varying float vId;',
-      'void main(){',
-      '  float id = aMeta.x; float off = uOff[4];',
-      '  if (id < 0.5) off = uOff[0]; else if (id < 1.5) off = uOff[1]; else if (id < 2.5) off = uOff[2]; else if (id < 3.5) off = uOff[3];',
-      '  vec4 w = uModel * vec4(aPos + vec3(0.0, off, 0.0), 1.0);',
-      '  vW = w.xyz; vN = (uModel * vec4(aNor, 0.0)).xyz; vO = aObj; vAO = aMeta.y; vId = id;',
-      '  vec3 cp = w.xyz; if (uMirror < 0.0) cp.y = -cp.y;',
-      '  gl_Position = uProj * vec4(cp.x, cp.y - uCamH, cp.z, 1.0);',
-      '}'
-    ].join('\n');
-    var FS_STONE = [
-      '#ifdef GL_FRAGMENT_PRECISION_HIGH',
-      'precision highp float;',
-      '#else',
-      'precision mediump float;',
-      '#endif',
-      'uniform float uMirror; uniform float uCamH; uniform vec3 uL; uniform vec3 uLf; uniform float uWet; uniform float uDetail; uniform mat3 uRot; uniform float uExpo;',
-      'uniform vec3 ucSun; uniform vec3 ucSkyTop; uniform vec3 ucSkyHorizon; uniform vec3 ucWaterDeep; uniform vec3 ucGoldLight; uniform vec3 ucAmbSky; uniform vec3 ucAmbGnd;',
-      'varying vec3 vW; varying vec3 vN; varying vec3 vO; varying float vAO; varying float vId;',
-      'float h3(vec3 p){ p = fract(p * 0.3183099 + vec3(0.71, 0.113, 0.419)); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }',
-      'float n3(vec3 x){ vec3 i = floor(x); vec3 f = fract(x); f = f * f * (3.0 - 2.0 * f);',
-      '  return mix(mix(mix(h3(i), h3(i + vec3(1.0, 0.0, 0.0)), f.x), mix(h3(i + vec3(0.0, 1.0, 0.0)), h3(i + vec3(1.0, 1.0, 0.0)), f.x), f.y),',
-      '             mix(mix(h3(i + vec3(0.0, 0.0, 1.0)), h3(i + vec3(1.0, 0.0, 1.0)), f.x), mix(h3(i + vec3(0.0, 1.0, 1.0)), h3(i + vec3(1.0, 1.0, 1.0)), f.x), f.y), f.z); }',
-      'vec3 env(vec3 R, vec3 L){',
-      '  float up = R.y;',
-      '  vec3 sky = mix(ucSkyHorizon * 1.15, ucSkyTop * 1.3, smoothstep(0.02, 0.55, up));',
-      '  vec3 wat = mix(ucWaterDeep * 1.6, ucSkyHorizon * 0.8, pow(clamp(1.0 + up, 0.0, 1.0), 10.0));',
-      '  vec3 c = mix(wat, sky, smoothstep(-0.02, 0.02, up));',
-      '  float s = max(dot(R, L), 0.0);',
-      '  c += ucSun * (pow(s, 6.0) * 0.26 + pow(s, 56.0) * 1.5);',
-      '  c += ucGoldLight * exp(-abs(up) * 17.0) * 0.16;',
-      '  return c; }',
-      'vec3 aces(vec3 x){ return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0); }',
-      'void main(){',
-      '  if (vW.y < 0.0) discard;',
-      '  vec3 N = normalize(vN);',
-      '  if (uDetail > 0.5) {',
-      '    vec3 op = vO * 15.0; float n0 = n3(op); float e = 0.3;',
-      '    vec3 g = vec3(n3(op + vec3(e, 0.0, 0.0)) - n0, n3(op + vec3(0.0, e, 0.0)) - n0, n3(op + vec3(0.0, 0.0, e)) - n0);',
-      '    vec3 op2 = vO * 46.0; float m0 = n3(op2);',
-      '    vec3 g2 = vec3(n3(op2 + vec3(e, 0.0, 0.0)) - m0, n3(op2 + vec3(0.0, e, 0.0)) - m0, n3(op2 + vec3(0.0, 0.0, e)) - m0);',
-      '    N = normalize(N - uRot * (g * 0.34 + g2 * 0.16)); }',
-      '  vec3 cam = vec3(0.0, uMirror * uCamH, 0.0);',
-      '  vec3 V = normalize(cam - vW);',
-      '  float ndv0 = dot(N, V); if (ndv0 < 0.02) N = normalize(N + V * (0.02 - ndv0));',
-      '  float NdV = clamp(dot(N, V), 0.0, 1.0);',
-      '  float tone = n3(vO * 3.1 + vId * 7.13);',
-      '  vec3 alb = mix(vec3(0.016, 0.019, 0.019), vec3(0.042, 0.046, 0.045), tone);',
-      '  alb *= mix(vec3(1.0), vec3(1.06, 1.0, 0.93), step(0.5, fract(vId * 0.5 + 0.25)));',
-      '  if (uDetail > 0.5) {',
-      '    float fleck = smoothstep(0.84, 0.97, n3(vO * 72.0 + vId * 3.0));',
-      '    alb += vec3(0.085, 0.083, 0.075) * fleck;',
-      '    float pore = smoothstep(0.26, 0.04, n3(vO * 36.0 + 11.0)); alb *= 1.0 - 0.45 * pore; }',
-      '  float wet = 1.0 - smoothstep(0.0, uWet, vW.y);',
-      '  alb *= 1.0 - 0.4 * wet;',
-      '  vec3 L = normalize(uL); vec3 Lf = normalize(uLf);',
-      '  float ao = vAO;',
-      '  vec3 amb = mix(ucAmbGnd, ucAmbSky, N.y * 0.5 + 0.5) * ao;',
-      '  float ndl = dot(N, Lf); float dif = max(ndl, 0.0); float hl = ndl * 0.5 + 0.5;',
-      '  vec3 fill = (ucGoldLight * 0.55 + ucAmbSky * 2.2) * (dif * 0.5 + hl * hl * 0.16) * ao;',
-      '  float back = max(dot(N, L), 0.0);',
-      '  float fres = pow(1.0 - NdV, 3.6);',
-      '  vec3 rim = ucSun * fres * (0.22 + 1.9 * back) * mix(1.0, ao, 0.6);',
-      '  float rough = mix(0.3, 0.12, wet);',
-      '  vec3 R = reflect(-V, N);',
-      '  float F = 0.045 + 0.955 * pow(1.0 - NdV, 5.0);',
-      '  vec3 spec = env(R, L) * F * (0.55 + 0.3 * (1.0 - rough)) * mix(1.0, ao, 0.7);',
-      '  float a2 = rough * rough * rough * rough;',
-      '  vec3 Hs = normalize(L + V); float nh = max(dot(N, Hs), 0.0); float dd = nh * nh * (a2 - 1.0) + 1.0;',
-      '  spec += ucSun * (a2 / (3.14159 * dd * dd)) * F * back * 0.8;',
-      '  vec3 Hf = normalize(Lf + V); float nhf = max(dot(N, Hf), 0.0); float ddf = nhf * nhf * (a2 - 1.0) + 1.0;',
-      '  spec += ucGoldLight * (a2 / (3.14159 * ddf * ddf)) * 0.045 * dif * (0.3 + F);',
-      '  vec3 col = alb * (amb + fill) + rim + spec;',
-      '  if (uMirror < 0.0) col *= vec3(0.72, 0.84, 0.78);',
-      '  col = aces(col * uExpo);',
-      '  gl_FragColor = vec4(pow(col, vec3(1.0 / 2.2)), 1.0);',
-      '}'
-    ].join('\n');
+    var VS = 'attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }';
 
     var lin = function (h) {
       var n = parseInt(h.slice(1), 16);
-      return [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(function (v) {
-        v /= 255;
-        return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
-      });
+      return [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(function (v) { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
     };
 
-    var gl = null;
-    try { gl = canvas && canvas.getContext('webgl', { antialias: true, alpha: false, depth: true, stencil: false, premultipliedAlpha: false, powerPreference: 'high-performance' }); } catch (e) { gl = null; }
+    var gl = null, prog = null, buf = null, U = {};
+    try { gl = canvas && canvas.getContext('webgl', { antialias: false, alpha: false, depth: false, stencil: false, premultipliedAlpha: false, preserveDrawingBuffer: false }); } catch (e) { gl = null; }
     var mk = function (t, src) {
       var s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s);
       if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { if (W.console) console.warn(gl.getShaderInfoLog(s)); return null; }
       return s;
     };
-    var program = function (vs, fs) {
-      var v = mk(gl.VERTEX_SHADER, vs), f = mk(gl.FRAGMENT_SHADER, fs);
-      if (!v || !f) return null;
-      var p = gl.createProgram(); gl.attachShader(p, v); gl.attachShader(p, f); gl.linkProgram(p);
-      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { if (W.console) console.warn(gl.getProgramInfoLog(p)); return null; }
-      p.U = {};
-      return p;
-    };
-    var progBg = null, progBlit = null, progStone = null;
     if (gl) {
-      progBg = program(VS_FULL, FS_BG);
-      progBlit = progBg ? program(VS_FULL, FS_BLIT) : null;
-      if (!progBg || !progBlit) gl = null;
+      var vs = mk(gl.VERTEX_SHADER, VS), fs = mk(gl.FRAGMENT_SHADER, FS);
+      if (vs && fs) {
+        prog = gl.createProgram(); gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { if (W.console) console.warn(gl.getProgramInfoLog(prog)); prog = null; }
+      }
+      if (!prog) gl = null;
     }
-    var HAS_STONES = false;
-    if (gl && WANT_STONES) { progStone = program(VS_STONE, FS_STONE); HAS_STONES = !!progStone; }
-    root.classList.add(gl ? 'has-gl' : 'no-gl');
-    if (HAS_STONES) root.classList.add('has-3d');
-
-    var uni = function (p, n) { if (!(n in p.U)) p.U[n] = gl.getUniformLocation(p, n); return p.U[n]; };
-
-    var fullBuf = null;
     if (gl) {
-      fullBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, fullBuf);
+      gl.useProgram(prog);
+      buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    }
-    var drawFull = function (p) {
-      gl.bindBuffer(gl.ARRAY_BUFFER, fullBuf);
-      var loc = gl.getAttribLocation(p, 'p');
+      var loc = gl.getAttribLocation(prog, 'p');
       gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-      gl.disableVertexAttribArray(loc);
-    };
-
-    var makeTarget = function (withDepth) {
-      var t = { w: 0, h: 0, tex: gl.createTexture(), fb: gl.createFramebuffer(), rb: withDepth ? gl.createRenderbuffer() : null, ok: false };
-      return t;
-    };
-    var sizeTarget = function (t, w, h) {
-      if (t.w === w && t.h === h && t.ok) return;
-      t.w = w; t.h = h;
-      gl.bindTexture(gl.TEXTURE_2D, t.tex);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      gl.bindFramebuffer(gl.FRAMEBUFFER, t.fb);
-      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t.tex, 0);
-      if (t.rb) {
-        gl.bindRenderbuffer(gl.RENDERBUFFER, t.rb);
-        gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT16, w, h);
-        gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, t.rb);
-      }
-      t.ok = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
-      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-    };
-    var bgT = null, reflT = null, dummyTex = null;
-    if (gl) {
-      bgT = makeTarget(false); if (HAS_STONES) reflT = makeTarget(true);
-      dummyTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, dummyTex);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 0]));
-      gl.bindTexture(gl.TEXTURE_2D, null);
     }
-
-    /* ---------- stones mesh ---------- */
-    var STONES = [
-      { r: [0.56, 0.17, 0.46], o: [0.0, 0.0], yaw: 0.0, tilt: [0.0, 0.0], seed: 1.3 },
-      { r: [0.455, 0.152, 0.385], o: [0.035, -0.02], yaw: 0.55, tilt: [0.03, 0.05], seed: 4.7 },
-      { r: [0.365, 0.138, 0.305], o: [-0.03, 0.018], yaw: -0.42, tilt: [-0.035, -0.06], seed: 8.1 },
-      { r: [0.285, 0.122, 0.24], o: [0.024, -0.012], yaw: 0.95, tilt: [0.03, 0.045], seed: 12.9 },
-      { r: [0.205, 0.103, 0.175], o: [-0.012, 0.01], yaw: -0.25, tilt: [-0.025, -0.05], seed: 17.3 }
-    ];
-    var STACK_H = 1.0, STACK_W = 1.0, BASE_Y0 = 0.1;
-    var mesh = null;
-    var hash3 = function (x, y, z, s) { var h = Math.sin(x * 127.1 + y * 311.7 + z * 74.7 + s * 17.31) * 43758.5453; return h - Math.floor(h); };
-    var vnoise = function (x, y, z, s) {
-      var ix = Math.floor(x), iy = Math.floor(y), iz = Math.floor(z), fx = x - ix, fy = y - iy, fz = z - iz;
-      fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy); fz = fz * fz * (3 - 2 * fz);
-      var L = function (a, b, t) { return a + (b - a) * t; };
-      var c = function (dx, dy, dz) { return hash3(ix + dx, iy + dy, iz + dz, s); };
-      return L(L(L(c(0, 0, 0), c(1, 0, 0), fx), L(c(0, 1, 0), c(1, 1, 0), fx), fy), L(L(c(0, 0, 1), c(1, 0, 1), fx), L(c(0, 1, 1), c(1, 1, 1), fx), fy), fz);
-    };
-    var buildMesh = function () {
-      var t = (1 + Math.sqrt(5)) / 2;
-      var nrm = function (p) { var l = Math.hypot(p[0], p[1], p[2]); return [p[0] / l, p[1] / l, p[2] / l]; };
-      var v = [[-1, t, 0], [1, t, 0], [-1, -t, 0], [1, -t, 0], [0, -1, t], [0, 1, t], [0, -1, -t], [0, 1, -t], [t, 0, -1], [t, 0, 1], [-t, 0, -1], [-t, 0, 1]].map(nrm);
-      var f = [[0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11], [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8], [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9], [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1]];
-      var LV = 4;
-      for (var l = 0; l < LV; l++) {
-        var cache = {}, nf = [];
-        var mid = function (a, b) {
-          var k = a < b ? a + '_' + b : b + '_' + a;
-          if (cache[k] !== undefined) return cache[k];
-          v.push(nrm([(v[a][0] + v[b][0]) / 2, (v[a][1] + v[b][1]) / 2, (v[a][2] + v[b][2]) / 2]));
-          cache[k] = v.length - 1; return cache[k];
-        };
-        for (var fi = 0; fi < f.length; fi++) {
-          var tri = f[fi], a = mid(tri[0], tri[1]), b = mid(tri[1], tri[2]), c = mid(tri[2], tri[0]);
-          nf.push([tri[0], a, c], [tri[1], b, a], [tri[2], c, b], [a, b, c]);
-        }
-        f = nf;
-      }
-      var nv = v.length, ns = STONES.length;
-      var pos = new Float32Array(nv * ns * 3), nor = new Float32Array(nv * ns * 3), obj = new Float32Array(nv * ns * 3), meta = new Float32Array(nv * ns * 2);
-      var idx = new Uint16Array(f.length * ns * 3);
-      var centers = [], y = BASE_Y0, maxTop = 0, maxW = 0;
-      for (var si = 0; si < ns; si++) {
-        var S = STONES[si];
-        if (si > 0) y += STONES[si - 1].r[1] * 0.86 + S.r[1] * 0.86;
-        S.c = [S.o[0], y, S.o[1]];
-        centers.push(S.c);
-        var cy = Math.cos(S.yaw), sy = Math.sin(S.yaw), cx = Math.cos(S.tilt[0]), sx = Math.sin(S.tilt[0]), cz = Math.cos(S.tilt[1]), sz = Math.sin(S.tilt[1]);
-        for (var vi = 0; vi < nv; vi++) {
-          var d = v[vi];
-          var r = 1 + 0.085 * (vnoise(d[0] * 1.35 + S.seed, d[1] * 1.35, d[2] * 1.35, S.seed) - 0.5) * 2 + 0.03 * (vnoise(d[0] * 3.4, d[1] * 3.4 + S.seed, d[2] * 3.4, S.seed + 3) - 0.5) * 2;
-          var px = d[0] * S.r[0] * r, py = d[1] * S.r[1] * r, pz = d[2] * S.r[2] * r;
-          var yy = py / S.r[1]; py = S.r[1] * yy * (1 - 0.2 * Math.pow(Math.abs(yy), 3));
-          var o3 = (si * nv + vi) * 3;
-          obj[o3] = px; obj[o3 + 1] = py; obj[o3 + 2] = pz;
-          var x1 = px * cy + pz * sy, z1 = -px * sy + pz * cy, y1 = py;
-          var y2 = y1 * cx - z1 * sx, z2 = y1 * sx + z1 * cx;
-          var x3 = x1 * cz - y2 * sz, y3 = x1 * sz + y2 * cz;
-          pos[o3] = x3 + S.c[0]; pos[o3 + 1] = y3 + S.c[1]; pos[o3 + 2] = z2 + S.c[2];
-          maxTop = Math.max(maxTop, pos[o3 + 1]); maxW = Math.max(maxW, Math.abs(pos[o3]) * 2);
-          meta[(si * nv + vi) * 2] = si;
-        }
-        for (var fj = 0; fj < f.length; fj++) {
-          var i3 = (si * f.length + fj) * 3;
-          idx[i3] = f[fj][0] + si * nv; idx[i3 + 1] = f[fj][1] + si * nv; idx[i3 + 2] = f[fj][2] + si * nv;
-          var A = (f[fj][0] + si * nv) * 3, B = (f[fj][1] + si * nv) * 3, C = (f[fj][2] + si * nv) * 3;
-          var ux = pos[B] - pos[A], uy = pos[B + 1] - pos[A + 1], uz = pos[B + 2] - pos[A + 2];
-          var wx = pos[C] - pos[A], wy = pos[C + 1] - pos[A + 1], wz = pos[C + 2] - pos[A + 2];
-          var fx = uy * wz - uz * wy, fy = uz * wx - ux * wz, fz = ux * wy - uy * wx;
-          [A, B, C].forEach(function (k) { nor[k] += fx; nor[k + 1] += fy; nor[k + 2] += fz; });
-        }
-      }
-      for (var k = 0; k < nv * ns; k++) {
-        var n3 = k * 3, ln = Math.hypot(nor[n3], nor[n3 + 1], nor[n3 + 2]) || 1;
-        nor[n3] /= ln; nor[n3 + 1] /= ln; nor[n3 + 2] /= ln;
-        var si2 = Math.round(meta[k * 2]), px2 = pos[n3], py2 = pos[n3 + 1], pz2 = pos[n3 + 2], occ = 0;
-        for (var j = 0; j < ns; j++) {
-          if (j === si2) continue;
-          var Sj = STONES[j];
-          var rx = (px2 - Sj.c[0]) / (Sj.r[0] * 1.04), ry = (py2 - Sj.c[1]) / (Sj.r[1] * 1.04), rz = (pz2 - Sj.c[2]) / (Sj.r[2] * 1.04);
-          var dist = Math.sqrt(rx * rx + ry * ry + rz * rz) - 1;
-          var dx = Sj.c[0] - px2, dy = Sj.c[1] - py2, dz = Sj.c[2] - pz2, dl = Math.hypot(dx, dy, dz) || 1;
-          var facing = Math.max(0, (nor[n3] * dx + nor[n3 + 1] * dy + nor[n3 + 2] * dz) / dl);
-          occ += facing * Math.max(0, 1 - Math.max(dist, 0) / 0.55) * Math.max(0, 1 - Math.max(dist, 0) / 0.55);
-        }
-        var ao = Math.max(0.2, 1 - 0.85 * occ) * (0.78 + 0.22 * (nor[n3 + 1] * 0.5 + 0.5));
-        meta[k * 2 + 1] = ao;
-      }
-      STACK_H = maxTop; STACK_W = maxW;
-      var mk2 = function (arr, type) { var b = gl.createBuffer(); gl.bindBuffer(type, b); gl.bufferData(type, arr, gl.STATIC_DRAW); return b; };
-      return { pos: mk2(pos, gl.ARRAY_BUFFER), nor: mk2(nor, gl.ARRAY_BUFFER), obj: mk2(obj, gl.ARRAY_BUFFER), meta: mk2(meta, gl.ARRAY_BUFFER), idx: mk2(idx, gl.ELEMENT_ARRAY_BUFFER), count: idx.length };
-    };
-    if (HAS_STONES) {
-      try { mesh = buildMesh(); } catch (e) { HAS_STONES = false; if (W.console) console.warn(e); }
-    }
+    root.classList.add(gl ? 'has-gl' : 'no-gl');
+    var u = function (n) { if (!(n in U)) U[n] = gl.getUniformLocation(prog, n); return U[n]; };
 
     /* ---------- state ---------- */
     var ripPos = new Float32Array(NR * 2), ripAge = new Float32Array(NR), birth = new Float64Array(NR), ripIdx = 0;
     for (var bi = 0; bi < NR; bi++) { birth[bi] = -1e4; ripAge[bi] = 1e4; }
-    var quality = W.__BBH_Q || cfg.quality || 1, bgScale = 1, dprCap = 1.75;
-    var cw = 2, ch = 2, rootW = 1, rootH = 1, wlUV = 0.23, cardX = 0.5;
-    var mouseT = [0, 0], mouse = [0, 0];
-    var place = { z0: 1, xw: 0, S: 0.2, ok: false };
-
-    var fitBox = function () {
-      if (!box) return;
-      if (!isMob() || !copyTop || !copyBot) { root.style.removeProperty('--wl'); root.style.removeProperty('--sh'); return; }
-      var rr = root.getBoundingClientRect();
-      var topB = copyTop.getBoundingClientRect().bottom - rr.top;
-      var botT = copyBot.getBoundingClientRect().top - rr.top;
-      var wlm = Math.round(botT - (rootH < 700 ? 16 : 28));
-      var shm = Math.round(Math.max(110, Math.min(wlm - topB - (rootH < 700 ? 14 : 22), rootW * 0.74, 360)));
-      root.style.setProperty('--wl', wlm + 'px');
-      root.style.setProperty('--sh', shm + 'px');
-    };
+    var quality = W.__BBH_Q || cfg.quality || 1, prScale = 1;
+    var cw = 2, ch = 2, rootW = 1, rootH = 1;
+    var sunCore = 0.01, ringA = 0, revealed = false, t0 = performance.now();
 
     var layout = function () {
-      if (!gl) return;
       rootW = root.clientWidth || 1; rootH = root.clientHeight || 1;
-      fitBox();
-      var dpr = Math.min(W.devicePixelRatio || 1, dprCap);
-      var pr = Math.min(dpr, Math.sqrt(1900000 / (rootW * rootH)));
-      cw = Math.max(2, Math.round(rootW * pr)); ch = Math.max(2, Math.round(rootH * pr));
-      canvas.width = cw; canvas.height = ch;
-      var bgPix = Math.min(1, Math.sqrt((850000 * quality) / (cw * ch)));
-      bgScale = Math.max(0.3, bgPix);
-      var ar = rootW / rootH;
+      var mob = isMob();
       if (SCENE) {
-        var sc = typeof SCENE === 'function' ? SCENE(rootW, rootH, isMob()) : SCENE;
+        var sc = typeof SCENE === 'function' ? SCENE(rootW, rootH, mob) : SCENE;
         Object.keys(sc).forEach(function (k) { P[k] = sc[k]; });
-        wlUV = P.horizon - 0.02;
-      } else if (box) {
-        var rr = root.getBoundingClientRect(), br = box.getBoundingClientRect();
-        var botPx = br.bottom - rr.top, hPx = br.height;
-        wlUV = 1 - botPx / rootH;
-        cardX = Math.min(0.85, Math.max(0.15, (br.left + br.width / 2 - rr.left) / rootW));
-        if (isMob()) {
-          P.horizon = Math.min(0.62, wlUV + 0.075);
-          P.sunY = P.horizon - 0.045;
-          P.ringR = Math.min(0.36, 0.43 * ar);
-          P.sunGlow = 0.2; P.tube = 0.0036;
-          P.sunX = P.ringX = 0.5;
-        } else {
-          P.horizon = 0.435; P.sunY = 0.39; P.ringR = 0.33; P.sunGlow = 0.25; P.tube = 0.0038;
-          P.sunX = P.ringX = cardX;
-        }
-        var z0 = P.camHeight / Math.max(0.02, P.horizon - wlUV);
-        var Hw = (hPx / rootH) * z0;
-        place.z0 = z0; place.S = Hw / Math.max(0.2, STACK_H); place.xw = (cardX - 0.5) * ar * z0; place.ok = true;
       }
-      sizeTarget(bgT, Math.max(2, Math.round(cw * bgScale)), Math.max(2, Math.round(ch * bgScale)));
-      if (reflT) sizeTarget(reflT, Math.max(2, Math.round(cw * 0.5)), Math.max(2, Math.round(ch * 0.5)));
+      if (!gl) return;
+      var dpr = Math.min(W.devicePixelRatio || 1, mob ? 1.5 : 1.75);
+      var budget = (mob ? 300000 : 1150000) * quality;
+      var pr = Math.min(dpr * (mob ? 0.8 : 1), Math.sqrt(budget / (rootW * rootH))) * prScale;
+      pr = Math.max(0.4, pr);
+      cw = Math.max(2, Math.round(rootW * pr)); ch = Math.max(2, Math.round(rootH * pr));
+      if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
+      gl.viewport(0, 0, cw, ch);
       pushStatic();
     };
-
     var pushStatic = function () {
-      if (!gl) return;
-      gl.useProgram(progBg);
-      var s1 = function (n, v) { gl.uniform1f(uni(progBg, n), v); };
-      s1('uHorizon', P.horizon); s1('uSunX', P.sunX); s1('uSunY', P.sunY); s1('uSunGlow', P.sunGlow); s1('uSunBright', P.sunBright);
-      s1('uCloudScale', P.cloudScale); s1('uCloudSpeed', P.cloudSpeed); s1('uCloudCover', P.cloudCover); s1('uCloudSoft', P.cloudSoft); s1('uCloudOpac', P.cloudOpacity);
-      s1('uRingX', P.ringX); s1('uRingR', P.ringR); s1('uTube', P.tube); s1('uGoldSpec', P.goldSpec); s1('uGoldRim', P.goldRim); s1('uRingOn', P.ringOn);
+      var s1 = function (n, v) { gl.uniform1f(u(n), v); };
+      s1('uHorizon', P.horizon); s1('uSunX', P.sunX); s1('uSunY', P.sunY); s1('uSunGlow', P.sunGlow); s1('uSunBright', P.sunBright); s1('uGlowMix', P.glowMix);
+      s1('uRingX', P.ringX); s1('uRingR', P.ringR); s1('uTube', P.tube); s1('uGoldSpec', P.goldSpec); s1('uGoldRim', P.goldRim);
       s1('uCamH', P.camHeight); s1('uWaveScale', P.waveScale); s1('uWaveDetail', P.waveDetail); s1('uWaveSpeed', P.waveSpeed); s1('uWaveAmp', P.waveAmp); s1('uStretch', P.stretch);
       s1('uRipFreq', P.ripFreq); s1('uRipDecay', P.ripDecay); s1('uRipFalloff', P.ripSize); s1('uRipAmp', P.ripAmp);
-      s1('uEdgePos', P.edgePos); s1('uEdgeSoft', P.edgeSoft); s1('uReflLow', P.reflLow); s1('uReflHigh', P.reflHigh); s1('uReflFall', P.reflFall);
-      s1('uStarBright', P.starBright); s1('uStarDens', P.starDensity); s1('uStarAmt', P.starAmount); s1('uBright', P.brightness);
+      s1('uEdgePos', P.edgePos); s1('uReflLow', P.reflLow); s1('uReflHigh', P.reflHigh); s1('uReflFall', P.reflFall);
+      s1('uStarBright', P.starBright); s1('uStarDens', P.starDensity); s1('uStarAmt', P.starAmount); s1('uStarSize', P.starSize); s1('uBright', P.brightness);
       s1('uAurora', P.aurora); s1('uMist', P.mist); s1('uGlitter', P.glitter); s1('uFlies', P.flies); s1('uRays', P.rays); s1('uVignette', P.vignette);
-      var cols = { ucSkyTop: 'skyTop', ucSkyMid: 'skyMid', ucSkyHorizon: 'skyHorizon', ucSun: 'sun', ucCloudLit: 'cloudLit', ucCloudDark: 'cloudDark', ucWaterDeep: 'waterDeep', ucGoldLight: 'goldLight', ucGoldDark: 'goldDark', ucAurora: 'aurora', ucMist: 'mist' };
-      Object.keys(cols).forEach(function (k) { var c = lin(COL[cols[k]]); gl.uniform3f(uni(progBg, k), c[0], c[1], c[2]); });
-      gl.uniform2f(uni(progBg, 'uRes'), bgT.w, bgT.h);
-      gl.uniform1i(uni(progBg, 'uRefl'), 0);
-      if (progStone) {
-        gl.useProgram(progStone);
-        var sc2 = { ucSun: 'sun', ucSkyTop: 'skyTop', ucSkyHorizon: 'skyHorizon', ucWaterDeep: 'waterDeep', ucGoldLight: 'goldLight', ucAmbSky: 'ambSky', ucAmbGnd: 'ambGnd' };
-        Object.keys(sc2).forEach(function (k) { var c = lin(COL[sc2[k]]); gl.uniform3f(uni(progStone, k), c[0], c[1], c[2]); });
-        gl.uniform1f(uni(progStone, 'uCamH'), P.camHeight);
-      }
+      var cols = { ucSkyTop: 'skyTop', ucSkyMid: 'skyMid', ucSkyHorizon: 'skyHorizon', ucSun: 'sun', ucWaterDeep: 'waterDeep', ucGoldLight: 'goldLight', ucGoldDark: 'goldDark', ucAurora: 'aurora', ucMist: 'mist' };
+      Object.keys(cols).forEach(function (k) { var c = lin(COL[cols[k]]); gl.uniform3f(u(k), c[0], c[1], c[2]); });
+      gl.uniform2f(u('uRes'), cw, ch);
     };
 
     var dropRippleW = function (wx, wz) {
       ripIdx = (ripIdx + 1) % NR;
       ripPos[ripIdx * 2] = wx; ripPos[ripIdx * 2 + 1] = wz;
-      birth[ripIdx] = performance.now() / 1000;
+      birth[ripIdx] = (performance.now() - t0) / 1000;
     };
     var dropRipple = function (sx, sy) {
       var b = P.horizon - sy;
       if (b <= 0.012) return;
-      var ar = rootW / rootH, wz = P.camHeight / b, wx = (sx - 0.5) * ar * wz;
-      dropRippleW(wx, wz);
+      var wz = P.camHeight / b;
+      dropRippleW((sx - 0.5) * (rootW / rootH) * wz, wz);
     };
-
-    /* ---------- stones animation state ---------- */
-    var yaw = 0, bob = 0, revealed = false, sunCore = 0.01;
-    var rise = [], riseV = [-1.35, -1.35, -1.35, -1.35, -1.35];
-    for (var ri = 0; ri < 5; ri++) (function (i) { rise[i] = spring(-1.35, { k: 42, f: 20, p: 0.0004 }, function (v) { riseV[i] = v; }); })(ri);
-    var yawS = spring(0, { k: 60, f: 15 }, function (v) { yaw = v; });
-
-    var mat = new Float32Array(16), proj = new Float32Array(16), rot3 = new Float32Array(9), offs5 = new Float32Array(5), attribLocs = null;
-    var buildMats = function () {
-      var ar = rootW / rootH, n = 0.01, fr = 20;
-      var A = (fr + n) / (fr - n), B = -2 * fr * n / (fr - n);
-      proj.fill(0);
-      proj[0] = 2 / ar; proj[5] = 2; proj[9] = 2 * P.horizon - 1; proj[10] = A; proj[11] = 1; proj[14] = B;
-      var S = place.S, c = Math.cos(yaw), s = Math.sin(yaw);
-      var tl = Math.sin(performance.now() * 0.0004) * 0.012;
-      var ct = Math.cos(tl), st = Math.sin(tl);
-      var r00 = c, r01 = 0, r02 = s, r10 = s * st, r11 = ct, r12 = -c * st, r20 = -s * ct, r21 = st, r22 = c * ct;
-      mat[0] = r00 * S; mat[1] = r10 * S; mat[2] = r20 * S; mat[3] = 0;
-      mat[4] = r01 * S; mat[5] = r11 * S; mat[6] = r21 * S; mat[7] = 0;
-      mat[8] = r02 * S; mat[9] = r12 * S; mat[10] = r22 * S; mat[11] = 0;
-      mat[12] = place.xw; mat[13] = bob * S; mat[14] = place.z0; mat[15] = 1;
-      rot3[0] = r00; rot3[1] = r10; rot3[2] = r20; rot3[3] = r01; rot3[4] = r11; rot3[5] = r21; rot3[6] = r02; rot3[7] = r12; rot3[8] = r22;
-    };
-
-    var bindStoneAttribs = function () {
-      var p = progStone;
-      if (!attribLocs) attribLocs = { aPos: gl.getAttribLocation(p, 'aPos'), aNor: gl.getAttribLocation(p, 'aNor'), aObj: gl.getAttribLocation(p, 'aObj'), aMeta: gl.getAttribLocation(p, 'aMeta') };
-      var a = function (name, buf, size) {
-        var loc = attribLocs[name];
-        if (loc < 0) return -1;
-        gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0);
-        return loc;
-      };
-      var locs = [a('aPos', mesh.pos, 3), a('aNor', mesh.nor, 3), a('aObj', mesh.obj, 3), a('aMeta', mesh.meta, 2)];
-      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.idx);
-      return locs;
-    };
-    var drawStones = function (mirror) {
-      var p = progStone;
-      gl.useProgram(p);
-      gl.uniformMatrix4fv(uni(p, 'uProj'), false, proj);
-      gl.uniformMatrix4fv(uni(p, 'uModel'), false, mat);
-      gl.uniformMatrix3fv(uni(p, 'uRot'), false, rot3);
-      gl.uniform1f(uni(p, 'uMirror'), mirror ? -1 : 1);
-      gl.uniform1f(uni(p, 'uDetail'), mirror ? 0 : 1);
-      gl.uniform1f(uni(p, 'uWet'), 0.05 * place.S);
-      gl.uniform1f(uni(p, 'uExpo'), 1.0);
-      for (var i = 0; i < 5; i++) offs5[i] = riseV[i] * STACK_H;
-      gl.uniform1fv(uni(p, 'uOff[0]'), offs5);
-      var ar = rootW / rootH;
-      var lx = (P.sunX - cardX) * ar * 0.6, ly = Math.max(0.08, P.sunY - P.horizon + 0.12);
-      gl.uniform3f(uni(p, 'uL'), lx, ly, 1.0);
-      gl.uniform3f(uni(p, 'uLf'), -0.55, 0.5, -0.75);
-      var locs = bindStoneAttribs();
-      gl.drawElements(gl.TRIANGLES, mesh.count, gl.UNSIGNED_SHORT, 0);
-      locs.forEach(function (l) { if (l >= 0) gl.disableVertexAttribArray(l); });
-    };
+    /* капля под солнцем: концентрические круги расходятся через отражение кольца */
+    var centerDrop = function () { dropRipple(P.ringX + (Math.random() - 0.5) * 0.04, P.horizon - P.edgePos - 0.035 - Math.random() * 0.03); };
 
     var render = function (now, dt) {
       if (!gl) return;
-      var t = now / 1000;
+      var t = (now - t0) / 1000;
       for (var i = 0; i < NR; i++) ripAge[i] = t - birth[i];
-      mouse[0] += (mouseT[0] - mouse[0]) * 0.1; mouse[1] += (mouseT[1] - mouse[1]) * 0.1;
-      if (revealed) sunCore += (coreTo() - sunCore) * (1 - Math.exp(-(dt / 1000) / 0.6));
-      var stonesOn = HAS_STONES && place.ok && riseV[0] > -1.3;
-      if (stonesOn) buildMats();
-      if (stonesOn && reflT && reflT.ok) {
-        gl.bindFramebuffer(gl.FRAMEBUFFER, reflT.fb);
-        gl.viewport(0, 0, reflT.w, reflT.h);
-        gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-        gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
-        drawStones(true);
-        gl.disable(gl.DEPTH_TEST);
+      if (revealed) {
+        var k = 1 - Math.exp(-(dt / 1000) / 0.7);
+        sunCore += (coreTo() - sunCore) * k;
+        ringA += ((P.ring === 0 ? 0 : 1) - ringA) * (1 - Math.exp(-(dt / 1000) / 0.9));
       }
-      var toFbo = bgT && bgT.ok;
-      gl.bindFramebuffer(gl.FRAMEBUFFER, toFbo ? bgT.fb : null);
-      gl.viewport(0, 0, toFbo ? bgT.w : cw, toFbo ? bgT.h : ch);
-      gl.useProgram(progBg);
-      gl.uniform2f(uni(progBg, 'uRes'), toFbo ? bgT.w : cw, toFbo ? bgT.h : ch);
-      gl.uniform1f(uni(progBg, 'uTime'), t); gl.uniform1f(uni(progBg, 'uSunCore'), sunCore);
-      gl.uniform2f(uni(progBg, 'uMouse'), mouse[0], mouse[1]);
-      gl.uniform2fv(uni(progBg, 'uRipPos[0]'), ripPos);
-      gl.uniform1fv(uni(progBg, 'uRipAge[0]'), ripAge);
-      var hasR = stonesOn && reflT && reflT.ok;
-      gl.uniform1f(uni(progBg, 'uHasRefl'), hasR ? 1 : 0);
-      gl.activeTexture(gl.TEXTURE0);
-      gl.bindTexture(gl.TEXTURE_2D, hasR ? reflT.tex : dummyTex);
-      if (hasR) gl.uniform2f(uni(progBg, 'uReflTexel'), 1 / reflT.w, 1 / reflT.h);
-      drawFull(progBg);
-      gl.bindTexture(gl.TEXTURE_2D, null);
-      if (toFbo) {
-        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-        gl.viewport(0, 0, cw, ch);
-        gl.useProgram(progBlit);
-        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, bgT.tex);
-        gl.uniform1i(uni(progBlit, 'uTex'), 0);
-        drawFull(progBlit);
-        gl.bindTexture(gl.TEXTURE_2D, null);
-      }
-      if (stonesOn) {
-        gl.clear(gl.DEPTH_BUFFER_BIT);
-        gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
-        drawStones(false);
-        gl.disable(gl.DEPTH_TEST);
-      }
+      gl.uniform1f(u('uTime'), t);
+      gl.uniform1f(u('uBreath'), REDUCED ? 0 : Math.sin(t * 0.785));
+      gl.uniform1f(u('uSunCore'), sunCore);
+      gl.uniform1f(u('uRingOn'), ringA);
+      gl.uniform2fv(u('uRipPos[0]'), ripPos);
+      gl.uniform1fv(u('uRipAge[0]'), ripAge);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
 
-    /* ---------- input ---------- */
-    var lastInput = -1e9, lastSX = null, lastSY = null, travel = 0, dropT = 2600, lapT = 1800;
-    var drag = null;
-    var ptr = function (e) { var r = root.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
-    var YAW_MAX = 0.62;
+    /* ---------- input: рябь от касаний ---------- */
+    var lastSX = null, lastSY = null, travel = 0;
+    var ptr = function (e) { var r = root.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, 1 - (e.clientY - r.top) / r.height]; };
     on(root, 'pointermove', function (e) {
       if (REDUCED || !revealed) return;
-      var p = ptr(e); lastInput = performance.now();
-      if (drag) {
-        var nowT = performance.now(), dx = e.clientX - drag.x0;
-        yawS.jump(drag.yaw0 + dx / Math.max(200, rootW * 0.5) * 1.6);
-        drag.hist.push([nowT, e.clientX]); if (drag.hist.length > 6) drag.hist.shift();
-      } else if (e.pointerType === 'mouse') {
-        yawS.set((p[0] * 2 - 1) * YAW_MAX);
-      }
-      mouseT[0] = p[0] * 2 - 1; mouseT[1] = 1 - p[1] * 2;
-      var sx = p[0], sy = 1 - p[1];
-      if (lastSX !== null) { travel += Math.hypot(sx - lastSX, sy - lastSY); if (travel >= 0.018) { travel = 0; dropRipple(sx, sy); } }
-      lastSX = sx; lastSY = sy;
+      var p = ptr(e);
+      if (lastSX !== null) { travel += Math.hypot(p[0] - lastSX, p[1] - lastSY); if (travel >= 0.022) { travel = 0; dropRipple(p[0], p[1]); } }
+      lastSX = p[0]; lastSY = p[1];
     }, { passive: true });
     on(root, 'pointerdown', function (e) {
       if (REDUCED || !revealed) return;
       if (e.target.closest && e.target.closest('a,button')) return;
-      var p = ptr(e); lastInput = performance.now();
-      dropRipple(p[0], 1 - p[1]);
-      lastSX = p[0]; lastSY = 1 - p[1];
-      if (HAS_STONES && e.pointerType !== 'mouse') drag = { x0: e.clientX, yaw0: yaw, hist: [[performance.now(), e.clientX]] };
+      var p = ptr(e); dropRipple(p[0], p[1]); lastSX = p[0]; lastSY = p[1];
     }, { passive: true });
-    var endDrag = function () {
-      if (!drag) return;
-      var h = drag.hist, v = 0;
-      if (h.length > 1) { var a = h[0], b = h[h.length - 1]; var dtm = Math.max(16, b[0] - a[0]); v = (b[1] - a[1]) / dtm * 1000; }
-      var velYaw = v / Math.max(200, rootW * 0.5) * 1.6;
-      var proj2 = (velYaw / 1000) * 0.998 / (1 - 0.998);
-      yawS.v = velYaw / 1000;
-      yawS.set(yaw + Math.max(-2.5, Math.min(2.5, proj2)));
-      drag = null; lastInput = performance.now();
-    };
-    on(root, 'pointerup', endDrag, { passive: true });
-    on(root, 'pointercancel', function () { drag = null; }, { passive: true });
-    on(root, 'pointerleave', function () { lastSX = null; if (drag) endDrag(); }, { passive: true });
+    on(root, 'pointerleave', function () { lastSX = null; }, { passive: true });
 
+    /* ---------- reveal + минималистичный прелоадер ---------- */
     root.classList.add('is-armed');
-    if (pre && !REDUCED) { root.classList.add('is-loading'); pre.classList.add('is-on'); if (cfg.htmlPreClass !== false) H.classList.add('bb-preloading'); }
+    var preOn = !!(pre && !REDUCED && pre.parentNode);
+    if (preOn) { root.classList.add('is-loading'); pre.classList.add('is-on'); if (cfg.htmlPreClass !== false) H.classList.add('bb-preloading'); }
 
     var reveal = function () {
       if (revealed) return;
       revealed = true; root.classList.add('is-revealed');
-      if (REDUCED) { rise.forEach(function (s) { s.jump(0); }); return; }
-      setTimeout(function () {
-        if (!alive) return;
-        for (var i = 4; i >= 0; i--) (function (k, d) { setTimeout(function () { if (alive) rise[k].set(0); }, d); })(i, (4 - i) * 85);
-        if (place.ok) {
-          var r0 = STONES[0].r[0] * place.S;
-          [[0, 0, 260], [0.9, 0.2, 360], [-0.8, 0.3, 430], [0.2, -0.9, 520], [1.6, 1.2, 640], [-1.5, 1.4, 700]].forEach(function (w) {
-            setTimeout(function () { if (alive) dropRippleW(place.xw + w[0] * r0, place.z0 + w[1] * r0 * 0.6); }, w[2]);
-          });
-        } else {
-          [[0.5, 0.0, 220], [0.4, -0.02, 320], [0.6, -0.02, 360], [0.34, -0.04, 470], [0.66, -0.04, 510]].forEach(function (w) {
-            setTimeout(function () { if (alive) dropRipple(w[0], wlUV + w[1]); }, w[2]);
-          });
-        }
-      }, 140);
+      if (REDUCED) { sunCore = coreTo(); ringA = P.ring === 0 ? 0 : 1; return; }
+      [[0, 180], [0.9, 520], [-0.9, 760], [0, 1250]].forEach(function (w) {
+        setTimeout(function () { if (alive) dropRipple(P.ringX + w[0] * 0.08, P.horizon - P.edgePos - 0.04); }, w[1]);
+      });
     };
-
     var exitPre = function () {
       if (!pre) return;
-      var s = spring(0, { k: 70, f: 19, p: 0.0005 }, function (e) {
-        var ee = Math.max(0, Math.min(1.02, e)), r = (Math.min(1, ee * 2.4) * 56).toFixed(1);
-        var cp = 'inset(0 0 ' + (ee * 100).toFixed(2) + '% 0 round 0 0 ' + r + 'px ' + r + 'px)';
-        pre.style.clipPath = cp; pre.style.webkitClipPath = cp;
-        if (preIn) { preIn.style.transform = 'translateY(' + (-34 * ee).toFixed(2) + 'vh)'; preIn.style.opacity = String(Math.max(0, 1 - ee * 1.6)); }
-        if (preFoot) preFoot.style.opacity = String(Math.max(0, 1 - ee * 2.4));
-        if (ee > 0.5 && H.classList.contains('bb-preloading')) H.classList.remove('bb-preloading');
-      });
-      s.set(1, function () { root.classList.remove('is-loading'); H.classList.remove('bb-preloading'); pre.classList.remove('is-on'); if (pre.parentNode) pre.parentNode.removeChild(pre); pre.style.clipPath = ''; pre.style.webkitClipPath = ''; if (preIn) { preIn.style.transform = ''; preIn.style.opacity = ''; } if (preFoot) preFoot.style.opacity = ''; });
+      reveal();
+      pre.classList.add('is-out');
+      H.classList.remove('bb-preloading');
+      root.classList.remove('is-loading');
+      setTimeout(function () { pre.classList.remove('is-on'); if (pre.parentNode) pre.parentNode.removeChild(pre); }, 900);
     };
 
-    var ro = W.ResizeObserver ? new ResizeObserver(function () { layout(); }) : null;
+    var ro = W.ResizeObserver ? new ResizeObserver(function () { layout(); if (REDUCED && gl) render(performance.now(), 16); }) : null;
     if (ro) ro.observe(root); else on(W, 'resize', layout);
-    var io = W.IntersectionObserver ? new IntersectionObserver(function (en) { inView = en[0].isIntersecting; }, { rootMargin: '80px 0px' }) : null;
+    var io = W.IntersectionObserver ? new IntersectionObserver(function (en) { inView = en[0].isIntersecting; }, { rootMargin: '60px 0px' }) : null;
     if (io) io.observe(root);
     on(D, 'visibilitychange', function () { docVis = !D.hidden; });
-    if (gl) {
-      on(canvas, 'webglcontextlost', function (e) { e.preventDefault(); gl = null; root.classList.remove('has-gl'); root.classList.add('no-gl'); }, false);
-    }
-
+    if (gl) on(canvas, 'webglcontextlost', function (e) { e.preventDefault(); gl = null; root.classList.remove('has-gl'); root.classList.add('no-gl'); }, false);
     layout();
-    if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { if (alive) layout(); });
 
-    var frames = 0, acc = 0, tuned = false, scrollT = 0, skipN = 0;
+    var scrollT = -1e9;
     on(W, 'scroll', function () { scrollT = performance.now(); }, { passive: true });
-    var last = performance.now();
+    var last = performance.now(), lastDraw = 0, dropT = 1600, alt = 0, frames = 0, acc = 0, tuned = false;
     var frame = function (now) {
       if (!alive) return;
       raf = W.requestAnimationFrame(frame);
-      var dt = Math.min(W.__BBH_DTMAX || 64, Math.max(0, now - last)); last = now;
-      if (!(inView && docVis)) return;
-      stepSprings(dt);
-      if (now - scrollT < 180 && (skipN++ & 1)) return;
-      var tt = now / 1000;
-      if (revealed && !drag && now - lastInput > 3200) yawS.set(Math.sin(tt * 0.21) * 0.34 + Math.sin(tt * 0.083) * 0.12);
-      if (revealed && !REDUCED) bob = Math.sin(tt * 1.05) * 0.006;
+      var dt = Math.min(W.__BBH_DTMAX || 80, Math.max(0, now - last)); last = now;
+      if (!(inView && docVis) || !gl) return;
+      var mob = isMob();
+      /* на телефоне: 30 кадров и пауза, пока пользователь листает страницу */
+      if (mob && now - scrollT < 140) return;
+      var minGap = mob ? 30 : 0;
+      if (now - lastDraw < minGap) return;
+      var gap = lastDraw ? now - lastDraw : 16; lastDraw = now;
       if (revealed) {
-        dropT -= dt;
-        if (dropT <= 0) { dropT = 2300 + Math.random() * 2700; dropRipple(0.12 + Math.random() * 0.76, wlUV - 0.03 - Math.random() * Math.max(0.05, wlUV - 0.08)); }
-        if (HAS_STONES && place.ok) {
-          lapT -= dt;
-          if (lapT <= 0) { lapT = 2600 + Math.random() * 1800; var ang = Math.random() * 6.283, r0 = STONES[0].r[0] * place.S * 1.02; dropRippleW(place.xw + Math.cos(ang) * r0, place.z0 + Math.sin(ang) * r0 * 0.8); }
+        dropT -= gap;
+        if (dropT <= 0) {
+          dropT = 2600 + Math.random() * 2400;
+          if ((alt++ & 1) === 0) centerDrop();
+          else dropRipple(0.15 + Math.random() * 0.7, P.horizon - P.edgePos - 0.05 - Math.random() * Math.max(0.05, P.horizon - 0.16));
         }
       }
-      render(now, dt);
+      render(now, gap);
       if (!tuned && revealed) {
-        frames++; acc += dt;
-        if (frames === 90) {
-          var avg = acc / frames;
-          if (avg > 24 && (quality > 0.45 || dprCap > 1)) { if (quality > 0.45) quality *= 0.72; else dprCap = Math.max(1, dprCap - 0.5); layout(); frames = 0; acc = 0; }
+        frames++; acc += gap;
+        if (frames === 60) {
+          var avg = acc / frames, lim = mob ? 46 : 26;
+          if (avg > lim && prScale > 0.55) { prScale *= 0.8; layout(); frames = 0; acc = 0; }
           else tuned = true;
         }
       }
     };
 
     if (REDUCED) {
-      reveal(); sunCore = coreTo(); rise.forEach(function (s) { s.jump(0); });
+      reveal();
       if (gl) render(performance.now(), 16);
-      if (ro) { ro.disconnect(); ro = new ResizeObserver(function () { layout(); if (gl) render(performance.now(), 16); }); ro.observe(root); }
+      if (pre && pre.parentNode) pre.parentNode.removeChild(pre);
     } else {
-      var t0 = -1;
-      var pl = function (now) {
-        if (!alive) return;
-        if (t0 < 0) t0 = now;
-        var p = Math.min(1, (now - t0) / 1450);
-        var e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
-        pre.style.setProperty('--p', e.toFixed(4));
-        if (preNum) { var n = Math.round(e * 100); preNum.textContent = (n < 10 ? '00' : n < 100 ? '0' : '') + n; }
-        if (p < 1) W.requestAnimationFrame(pl);
-        else { setTimeout(function () { reveal(); exitPre(); }, 180); }
-      };
-      if (pre) W.requestAnimationFrame(pl);
-      else if (cfg.revealOnView) {
+      if (preOn) {
+        var started = performance.now();
+        var waitFonts = D.fonts && D.fonts.ready ? D.fonts.ready : null;
+        var go = function () { setTimeout(exitPre, Math.max(0, 1500 - (performance.now() - started))); };
+        if (waitFonts) { var done = false; waitFonts.then(function () { if (!done) { done = true; go(); } }); setTimeout(function () { if (!done) { done = true; go(); } }, 2200); }
+        else go();
+      } else if (cfg.revealOnView) {
         var rio = W.IntersectionObserver ? new IntersectionObserver(function (en) { if (en[0].isIntersecting) { reveal(); rio.disconnect(); } }, { threshold: 0.25 }) : null;
         if (rio) rio.observe(root); else reveal();
       } else reveal();
@@ -4557,31 +4319,37 @@ function bootHero(root, cfg) {
     navLinks.forEach(function (a) { a.classList.toggle('is-active', a.getAttribute('href') === href); });
     drawerLinks.forEach(function (a) { a.classList.toggle('is-active', a.getAttribute('href') === href); });
   };
-  var sections = function () {
-    return navLinks.map(function (a) {
-      var href = a.getAttribute('href');
-      return { href: href, el: D.getElementById(href.slice(1)) };
-    }).filter(function (s) { return s.el; });
+  /* геометрия кешируется (пересчёт при изменении размеров страницы), в обработчике прокрутки — только scrollY:
+     никаких getBoundingClientRect на каждый кадр → нет принудительных перерасчётов макета */
+  var secs = [], heroBottom = 0, hdrH = 60;
+  var measure = function () {
+    var y = W.pageYOffset;
+    heroBottom = hero ? hero.getBoundingClientRect().bottom + y : 0;
+    hdrH = header.offsetHeight || 60;
+    secs = navLinks.map(function (a) {
+      var href = a.getAttribute('href'), el = D.getElementById(href.slice(1));
+      if (el && el.parentNode && el.parentNode.classList && el.parentNode.classList.contains('bb-stack') && el === el.parentNode.firstElementChild) el = el.parentNode;
+      return el ? { href: href, top: el.getBoundingClientRect().top + y } : null;
+    }).filter(Boolean);
   };
-
+  var pinned = null;
   var updatePin = function () {
-    if (!hero) { header.classList.add('is-pinned'); return; }
-    header.classList.toggle('is-pinned', hero.getBoundingClientRect().bottom <= header.offsetHeight + 14);
+    var p = !hero || heroBottom - W.pageYOffset <= hdrH + 14;
+    if (p !== pinned) { pinned = p; header.classList.toggle('is-pinned', p); }
   };
   var activeHref = '#top';
   var updateActive = function () {
-    var list = sections();
-    if (!list.length) return;
-    var found = list[0].href;
-    if (W.innerHeight + W.pageYOffset >= H.scrollHeight - 12) found = list[list.length - 1].href;
+    if (!secs.length) return;
+    var y = W.pageYOffset, found = secs[0].href;
+    if (W.innerHeight + y >= H.scrollHeight - 12) found = secs[secs.length - 1].href;
     else {
-      var th = W.innerHeight * 0.3;
-      list.forEach(function (s) { if (s.el.getBoundingClientRect().top <= th) found = s.href; });
+      var th = y + W.innerHeight * 0.3;
+      secs.forEach(function (s) { if (s.top <= th) found = s.href; });
     }
     if (found !== activeHref) { activeHref = found; setActive(found); }
   };
 
-  var lastY = W.pageYOffset, ticking = false;
+  var lastY = W.pageYOffset, ticking = false, hidden = false;
   var onScroll = function () {
     if (ticking) return;
     ticking = true;
@@ -4592,16 +4360,22 @@ function bootHero(root, cfg) {
       var y = W.pageYOffset, dy = y - lastY;
       if (Math.abs(dy) > 6) {
         var small = W.innerWidth < 1024;
-        var past = hero ? hero.getBoundingClientRect().bottom < 0 : y > 400;
-        header.classList.toggle('is-hidden', small && dy > 0 && past && !drawerOpen);
+        var past = hero ? heroBottom - y < 0 : y > 400;
+        var h = small && dy > 0 && past && !drawerOpen;
+        if (h !== hidden) { hidden = h; header.classList.toggle('is-hidden', h); }
         lastY = y;
       }
     });
   };
+  var remeasure = function () { measure(); updatePin(); updateActive(); };
+  var rmT = 0;
+  var remeasureSoon = function () { clearTimeout(rmT); rmT = setTimeout(remeasure, 120); };
   W.addEventListener('scroll', onScroll, { passive: true });
-  W.addEventListener('resize', function () { updatePin(); updateActive(); });
-  updatePin(); updateActive();
-  setTimeout(function () { updatePin(); updateActive(); }, 600);
+  W.addEventListener('resize', remeasureSoon);
+  W.addEventListener('load', remeasure);
+  if (W.ResizeObserver) new ResizeObserver(remeasureSoon).observe(D.body);
+  remeasure();
+  setTimeout(remeasure, 600);
 
   var focusLater = function (el) { if (el && el.focus) setTimeout(function () { try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } }, 90); };
   var openDrawer = function () {
@@ -4657,6 +4431,136 @@ function bootHero(root, cfg) {
 })();
 
 (function () {
+  /* Бесконечная карусель карточек для мобильной версии.
+     Активная карточка прижата к левому полю, справа виден край следующей, предыдущая полностью за экраном.
+     Палец ведёт ленту 1:1, при отпускании — проекция инерции и пружина от текущей позиции (без рывков). */
+  var W = window, D = document;
+  var REDUCED = !!(W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var mod = function (n, m) { return ((n % m) + m) % m; };
+  var project = function (v, d) { return (v / 1000) * d / (1 - d); };
+
+  W.bbCarousel = function (vp, opt) {
+    opt = opt || {};
+    var slides = Array.prototype.slice.call(vp.children);
+    var N = slides.length;
+    if (N < 2) return null;
+    var mq = W.matchMedia(opt.media || '(max-width: 599.98px)');
+    var active = false, pos = 0, vel = 0, target = 0, anim = 0, lastT = 0, step = 1, cw = 300, padL = 20, vpW = 390, cur = -1, drag = null, moved = false;
+    var resp = 0.42, zeta = 1;
+
+    var measure = function () {
+      var cs = W.getComputedStyle(vp);
+      var gap = parseFloat(cs.getPropertyValue('--car-gap')) || 20;
+      cw = slides[0].offsetWidth || 300; step = cw + gap;
+      padL = parseFloat(cs.paddingLeft) || 0; vpW = vp.clientWidth || W.innerWidth;
+    };
+    var paint = function () {
+      for (var i = 0; i < N; i++) {
+        /* диапазон [-1, N-1): точка «перескока» всегда за пределами экрана */
+        var rel = mod(i - pos + 1, N) - 1;
+        var s = slides[i], x = rel * step, left = padL + x;
+        s.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)';
+        var vis = left + cw > 0.5 && left < vpW - 0.5;
+        if (s._vis !== vis) { s._vis = vis; s.style.visibility = vis ? '' : 'hidden'; }
+      }
+      var c = mod(Math.round(pos), N);
+      if (c !== cur) {
+        cur = c;
+        slides.forEach(function (s, k) { s.setAttribute('aria-hidden', k === c ? 'false' : 'true'); });
+        if (opt.onChange) opt.onChange(c);
+      }
+    };
+    var tick = function (now) {
+      var dt = Math.min(0.034, Math.max(0.001, (now - lastT) / 1000)); lastT = now;
+      var k = Math.pow(2 * Math.PI / resp, 2), c = 4 * Math.PI * zeta / resp;
+      var n = Math.ceil(dt / 0.008), h = dt / n;
+      for (var i = 0; i < n; i++) { vel += (-k * (pos - target) - c * vel) * h; pos += vel * h; }
+      if (Math.abs(pos - target) < 0.0006 && Math.abs(vel) < 0.004) {
+        pos = target; vel = 0; anim = 0;
+        var m = mod(pos, N); pos = target = m;
+        paint(); return;
+      }
+      paint();
+      anim = W.requestAnimationFrame(tick);
+    };
+    var springTo = function (t, v0, z) {
+      target = t; if (typeof v0 === 'number') vel = v0; zeta = z || 1;
+      if (REDUCED) { pos = target = mod(t, N); vel = 0; paint(); return; }
+      if (!anim) { lastT = W.performance.now(); anim = W.requestAnimationFrame(tick); }
+    };
+    var go = function (d) { springTo(Math.round(target) + d, undefined, 1); };
+
+    var onDown = function (e) {
+      if (!active || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      if (anim) { W.cancelAnimationFrame(anim); anim = 0; }
+      drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, p0: pos, dir: 0, hist: [[e.timeStamp, e.clientX]] };
+      moved = false;
+    };
+    var onMove = function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+      if (!drag.dir) {
+        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+        drag.dir = Math.abs(dx) > Math.abs(dy) * 1.1 ? 1 : 2;
+        if (drag.dir === 2) { drag = null; springTo(Math.round(pos)); return; }
+        try { vp.setPointerCapture(e.pointerId); } catch (_) {}
+        vp.classList.add('is-drag'); moved = true;
+        drag.x0 = e.clientX; drag.p0 = pos; dx = 0;
+      }
+      pos = drag.p0 - dx / step;
+      drag.hist.push([e.timeStamp, e.clientX]);
+      if (drag.hist.length > 6) drag.hist.shift();
+      paint();
+    };
+    var onUp = function (e) {
+      if (!drag || (e && e.pointerId !== drag.id)) return;
+      var d = drag; drag = null;
+      vp.classList.remove('is-drag');
+      if (d.dir !== 1) { if (!anim) springTo(Math.round(pos)); return; }
+      var h = d.hist, v = 0;
+      if (h.length > 1) {
+        var a = h[0], b = h[h.length - 1];
+        if (e && e.timeStamp - b[0] < 90) v = (b[1] - a[1]) / Math.max(16, b[0] - a[0]) * 1000;
+      }
+      var start = Math.round(d.p0);
+      var proj = pos - project(v, 0.994) / step;
+      var t = Math.max(start - 1, Math.min(start + 1, Math.round(proj)));
+      springTo(t, -v / step, Math.abs(v) > 350 ? 0.86 : 1);
+    };
+    vp.addEventListener('pointerdown', onDown, { passive: true });
+    vp.addEventListener('pointermove', onMove, { passive: true });
+    vp.addEventListener('pointerup', onUp, { passive: true });
+    vp.addEventListener('pointercancel', function (e) { if (drag && e.pointerId === drag.id) { drag = null; vp.classList.remove('is-drag'); springTo(Math.round(pos)); } }, { passive: true });
+    vp.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    vp.addEventListener('keydown', function (e) {
+      if (!active) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+    });
+    vp.addEventListener('dragstart', function (e) { if (active) e.preventDefault(); });
+
+    var enable = function () {
+      active = true;
+      vp.classList.add('bb-car');
+      if (!vp.hasAttribute('tabindex')) vp.setAttribute('tabindex', '0');
+      measure(); paint();
+    };
+    var disable = function () {
+      active = false;
+      if (anim) { W.cancelAnimationFrame(anim); anim = 0; }
+      vp.classList.remove('bb-car');
+      slides.forEach(function (s) { s.style.transform = ''; s.style.visibility = ''; s._vis = undefined; s.removeAttribute('aria-hidden'); });
+      pos = target = 0; vel = 0; cur = -1;
+    };
+    var sync = function () { if (mq.matches) enable(); else disable(); };
+    if (mq.addEventListener) mq.addEventListener('change', sync); else if (mq.addListener) mq.addListener(sync);
+    if (W.ResizeObserver) new ResizeObserver(function () { if (active) { measure(); paint(); } }).observe(vp);
+    sync();
+    return { go: go, index: function () { return cur; } };
+  };
+})();
+
+(function () {
   var D = document, W = window;
   var sec = D.getElementById('trust');
   if (!sec) return;
@@ -4672,18 +4576,13 @@ function bootHero(root, cfg) {
     io.observe(sec);
   } else sec.classList.add('is-in');
   var rail = sec.querySelector('.trc-cards'), segs = sec.querySelectorAll('.trc-foot .bb-segs i'), cnt = sec.querySelector('.trc-foot .bb-count b');
-  if (rail && segs.length) {
-    var n = rail.children.length, cur = 0, tick = false;
-    var upd = function () {
-      tick = false;
-      var max = rail.scrollWidth - rail.clientWidth;
-      var i = max > 4 ? Math.round(rail.scrollLeft / max * (n - 1)) : 0;
-      if (i === cur) return;
-      cur = i;
-      for (var k = 0; k < segs.length; k++) segs[k].classList.toggle('on', k === i);
-      if (cnt) cnt.textContent = '0' + (i + 1);
-    };
-    rail.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+  if (rail && W.bbCarousel) {
+    W.bbCarousel(rail, {
+      onChange: function (i) {
+        for (var k = 0; k < segs.length; k++) segs[k].classList.toggle('on', k === i);
+        if (cnt) cnt.textContent = '0' + (i + 1);
+      }
+    });
   }
 })();
 
@@ -4701,21 +4600,15 @@ function bootHero(root, cfg) {
     }, { threshold: 0.2 }).observe(root);
   } else inView = true;
 
-  /* mobile rail indicator */
+  /* mobile: бесконечная карусель (активная карточка слева, справа край следующей) */
   var rail = root.querySelector('.ab-rail'), segs = root.querySelectorAll('.bb-segs i'), cnt = root.querySelector('.bb-count b');
-  if (rail) {
-    var n = rail.children.length, cur = -1, tick = false;
-    var upd = function () {
-      tick = false;
-      var max = rail.scrollWidth - rail.clientWidth;
-      var i = max > 4 ? Math.round(rail.scrollLeft / max * (n - 1)) : 0;
-      if (i === cur) return;
-      cur = i;
-      for (var k = 0; k < segs.length; k++) segs[k].classList.toggle('on', k === i);
-      if (cnt) cnt.textContent = '0' + (i + 1);
-    };
-    rail.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
-    upd();
+  if (rail && W.bbCarousel) {
+    W.bbCarousel(rail, {
+      onChange: function (i) {
+        for (var k = 0; k < segs.length; k++) segs[k].classList.toggle('on', k === i);
+        if (cnt) cnt.textContent = '0' + (i + 1);
+      }
+    });
   }
 
   /* swap helper: out -> set -> in */
@@ -4836,7 +4729,7 @@ function bootHero(root, cfg) {
     { title: 'Запись через Telegram-бота', desc: 'Не нужно ловить мастера в рабочее время — бот покажет свободные окна, забронирует место и напомнит за день до сеанса.', features: ['Запись на ближайшие 30 дней в пару кликов', 'Напоминание за 24 часа и за час до визита', 'Перенос или отмена без звонков', 'История ваших сеансов и любимые программы'] }
   ];
   var slidesMobile = [
-    { title: 'Короткая беседа', desc: 'Мастер задаст пару вопросов и соберёт ритуал под ваше состояние.', features: ['5–7 минут перед сеансом', 'Адаптация под время суток', 'Можно прийти без запроса'] },
+    { title: 'Короткая беседа', desc: 'Мастер задаст пару вопросов и соберёт ритуал под ваше состояние.', features: ['5–7 минут перед сеансом', 'Адаптация под время суток', 'Можно прийти без запроса', 'Давление и масла — на выбор'] },
     { title: 'Четыре техники', desc: 'Каждая — под свою задачу: ткани, мышцы, кожа или тонус.', features: ['Проработка фасций', 'Глубокая проработка', 'SPA-обёртывание', 'Vivaton'] },
     { title: 'Свой кабинет', desc: 'Пространство только для вас — без пересечений с другими клиентами.', features: ['Душевая и санузел внутри', 'Одноразовый комплект белья', 'Площадь — 20 м²', 'Парковка во дворе'] },
     { title: 'Подарок на любой повод', desc: 'Сертификат от 3 000 ₽, действует год с покупки.', features: ['Любой номинал от 3 000 ₽', 'Получатель выбирает сам', 'Срок действия — 12 месяцев', 'Доставка в Telegram'] },
@@ -4875,7 +4768,7 @@ function bootHero(root, cfg) {
   };
   var ic = function (n, cls) { return '<svg class="' + (cls || 'ri-ic') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IP[n] + '</svg>'; };
   var metas = [{ i: 'clock', t: '5–7 минут' }, { i: 'layers', t: '4 техники' }, { i: 'area', t: '20 м² только для вас' }, { i: 'gift', t: 'от 3 000 ₽' }, { i: 'send', t: '@bodybrush_bot' }];
-  var fIcons = [['clock', 'sun', 'chat'], ['wave', 'layers', 'drop', 'pulse'], ['shower', 'linen', 'area', 'parking'], ['coin', 'user', 'calendar', 'send'], ['calendar', 'bell', 'refresh', 'history']];
+  var fIcons = [['clock', 'sun', 'chat', 'drop'], ['wave', 'layers', 'drop', 'pulse'], ['shower', 'linen', 'area', 'parking'], ['coin', 'user', 'calendar', 'send'], ['calendar', 'bell', 'refresh', 'history']];
   var widgets = [
     '<div class="chat-widget"><div class="chat-header"><div class="chat-avatar">И</div><div class="chat-hd"><div class="chat-name">Ирина · мастер</div><div class="chat-status">online · отвечает сейчас</div></div><span class="chat-step">' + ic('clock') + '5 мин</span></div>' +
       '<div class="chat-feed"><div class="chat-msg chat-msg-bot">Здравствуйте! Что сейчас беспокоит больше всего — напряжение, усталость, кожа?</div>' +
@@ -4934,6 +4827,23 @@ function bootHero(root, cfg) {
       s.features.map(function (f, k) { return '<li class="slide-feature" style="--k:' + k + '"><span class="sf-ic">' + ic(fIcons[i][k] || 'check') + '</span><span>' + esc(f) + '</span></li>'; }).join('') + '</ul>' +
       '<a class="cta-button" ' + c.a + '>' + c.t + '<span class="cta-arrow" aria-hidden="true"></span></a>';
   };
+  /* все левые панели сразу в DOM, стопкой в одной ячейке грида: высота карточки = самая высокая панель,
+     поэтому при автопрокрутке страница под блоком не «прыгает» */
+  var panes = [];
+  left.classList.remove('slide-content');
+  var buildPanes = function () {
+    left.innerHTML = slides.map(function (_, i) { return '<div class="sl-pane" data-i="' + i + '">' + buildLeft(i) + '</div>'; }).join('');
+    panes = Array.prototype.slice.call(left.children);
+  };
+  var showPane = function (i, instant) {
+    panes.forEach(function (p, k) {
+      var a = k === i;
+      p.classList.toggle('is-on', a);
+      if (a) { p.removeAttribute('inert'); p.removeAttribute('aria-hidden'); }
+      else { p.setAttribute('inert', ''); p.setAttribute('aria-hidden', 'true'); p.classList.remove('fade-in'); }
+    });
+    if (!instant && panes[i]) { void panes[i].offsetWidth; panes[i].classList.add('fade-in'); }
+  };
   var clearWidgetTimers = function () {
     if (techTimer) { clearInterval(techTimer); techTimer = null; }
     if (certTimer) { clearInterval(certTimer); certTimer = null; }
@@ -4942,6 +4852,17 @@ function bootHero(root, cfg) {
     tabsEl.classList.remove('is-auto');
     void tabsEl.offsetWidth;
     if (autoTimer) tabsEl.classList.add('is-auto');
+  };
+  /* лента вкладок докручивается к активной только когда страницу не листают:
+     программная прокрутка во время жеста по странице ощущается как «рывок» */
+  var pageScrollT = 0, tabT = 0;
+  W.addEventListener('scroll', function () { pageScrollT = Date.now(); }, { passive: true });
+  var centerTab = function (i) {
+    clearTimeout(tabT);
+    var wait = 450 - (Date.now() - pageScrollT);
+    if (wait > 0) { tabT = setTimeout(function () { centerTab(i); }, wait); return; }
+    var t = tabs[i];
+    tabsEl.scrollTo({ left: Math.max(0, t.offsetLeft - (tabsEl.clientWidth - t.offsetWidth) / 2), behavior: REDUCED ? 'auto' : 'smooth' });
   };
   var setActive = function (i) {
     tabs.forEach(function (t, k) {
@@ -4953,10 +4874,7 @@ function bootHero(root, cfg) {
     stage.setAttribute('aria-labelledby', 'ri-tab-' + i);
     Array.prototype.forEach.call(dotsWrap.children, function (d, k) { d.classList.toggle('active', k === i); });
     photos.forEach(function (p, k) { p.classList.toggle('is-on', k === i); if (Math.abs(k - i) <= 1 && p.loading === 'lazy') p.loading = 'eager'; });
-    if (tabsEl.scrollWidth > tabsEl.clientWidth + 4) {
-      var t = tabs[i];
-      tabsEl.scrollTo({ left: Math.max(0, t.offsetLeft - (tabsEl.clientWidth - t.offsetWidth) / 2), behavior: REDUCED ? 'auto' : 'smooth' });
-    }
+    if (inView && tabsEl.scrollWidth > tabsEl.clientWidth + 4) centerTab(i);
   };
   var render = function (i, instant) {
     if (i === cur) return;
@@ -4966,15 +4884,15 @@ function bootHero(root, cfg) {
     setActive(i);
     rightBox.classList.toggle('cabinet-mode', i === 2);
     restartProgress();
+    showPane(i, instant);
     var swap = function () {
       renderTimer = null;
-      left.innerHTML = buildLeft(i);
       right.innerHTML = widgets[i];
-      [left, right].forEach(function (el) { el.classList.remove('fade-out'); if (!instant) el.classList.add('fade-in'); });
+      right.classList.remove('fade-out'); if (!instant) right.classList.add('fade-in');
       initWidget(i);
     };
     if (instant) { swap(); return; }
-    [left, right].forEach(function (el) { el.classList.remove('fade-in'); el.classList.add('fade-out'); });
+    right.classList.remove('fade-in'); right.classList.add('fade-out');
     renderTimer = setTimeout(swap, FADE_MS);
   };
   var initWidget = function (i) {
@@ -4996,11 +4914,12 @@ function bootHero(root, cfg) {
       var w = right.querySelector('.tech-widget');
       w.addEventListener('mouseenter', function () { hov = true; w.classList.add('is-hold'); });
       w.addEventListener('mouseleave', function () { hov = false; w.classList.remove('is-hold'); });
-      if (!REDUCED) techTimer = setInterval(function () { if (hov || w.classList.contains('is-manual')) return; k = (k + 1) % pills.length; apply(k); }, 3200);
+      if (!REDUCED) techTimer = setInterval(function () { if (!inView || hov || w.classList.contains('is-manual')) return; k = (k + 1) % pills.length; apply(k); }, 3200);
     }
     if (i === 3 && !REDUCED) {
       var amt = right.querySelector('[data-c="amount"]'), chips = right.querySelectorAll('[data-c="noms"] span'), j = 2;
       certTimer = setInterval(function () {
+        if (!inView) return;
         j = (j + 1) % certNoms.length;
         chips.forEach(function (c, n) { c.classList.toggle('on', n === j); });
         amt.classList.add('is-swap');
@@ -5042,10 +4961,11 @@ function bootHero(root, cfg) {
     if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.4 && Date.now() - st < 800) { stopAuto(); render(dx < 0 ? (cur + 1) % N : (cur - 1 + N) % N); }
   }, { passive: true });
   D.addEventListener('visibilitychange', function () { if (D.hidden) pauseAuto(); else startAuto(); });
-  mqMobile.addEventListener && mqMobile.addEventListener('change', function () { var i = cur; cur = -1; render(i < 0 ? 0 : i, true); });
+  mqMobile.addEventListener && mqMobile.addEventListener('change', function () { var i = cur; cur = -1; buildPanes(); render(i < 0 ? 0 : i, true); });
   if ('IntersectionObserver' in W) {
     new IntersectionObserver(function (en) { inView = en[0].isIntersecting; if (inView) startAuto(); else pauseAuto(); }, { threshold: 0.35 }).observe(stage);
   }
+  buildPanes();
   render(0, true);
 
   if (!REDUCED && 'IntersectionObserver' in W) {
@@ -5433,35 +5353,45 @@ function bootHero(root, cfg) {
 
 
 (function () {
-  /* sticky-stack: «О BodyBrush» замирает, блок «Почему BodyBrush» наезжает сверху листом */
+  /* sticky-stack: «О BodyBrush» замирает, блок «Как проходит визит» наезжает сверху листом.
+     Положения кешируются, в прокрутке — только scrollY (без чтения макета на каждый кадр). */
   var D = document, W = window;
   var stack = D.querySelector('.bb-stack');
   var ab = D.getElementById('about'), rs = D.getElementById('bb-slider');
   if (!stack || !ab || !rs) return;
   var REDUCED = !!(W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches);
   stack.classList.add('is-on');
-  var vh = W.innerHeight, h = 1, top = 0, tick = false, last = -1;
+  var vh = W.innerHeight, h = 1, top = 0, rsTop = 0, tick = false, last = -1, stacked = false;
+  var lastH = -1, lastVh = -1;
   var measure = function () {
-    vh = W.innerHeight;
-    h = ab.offsetHeight || 1;
-    top = Math.min(0, Math.round(vh - h));
-    ab.style.top = top + 'px';
+    var nvh = W.innerHeight, nh = ab.offsetHeight || 1;
+    /* на телефоне высота окна меняется при скрытии адресной строки — мелкие изменения окна не двигают sticky-позицию */
+    if (nh !== lastH || Math.abs(nvh - lastVh) > 90) {
+      lastH = h = nh; lastVh = vh = nvh;
+      top = Math.min(0, Math.round(vh - h));
+      ab.style.top = top + 'px';
+    }
+    rsTop = rs.getBoundingClientRect().top + W.pageYOffset;
     upd();
   };
   var upd = function () {
     tick = false;
     if (REDUCED) return;
-    var r = rs.getBoundingClientRect();
-    var p = (top + h - r.top) / h;
+    var rTop = rsTop - W.pageYOffset;
+    var p = (top + h - rTop) / h;
     p = p < 0 ? 0 : p > 1 ? 1 : p;
-    if (Math.abs(p - last) < 0.002) return;
+    if (Math.abs(p - last) < 0.004) return;
     last = p;
-    ab.style.setProperty('--stk', p.toFixed(4));
-    ab.classList.toggle('is-stacked', p > 0.001);
+    ab.style.setProperty('--stk', p.toFixed(3));
+    var s = p > 0.001;
+    if (s !== stacked) { stacked = s; ab.classList.toggle('is-stacked', s); }
   };
+  var mT = 0;
+  var soon = function () { clearTimeout(mT); mT = setTimeout(measure, 100); };
   W.addEventListener('scroll', function () { if (!tick) { tick = true; W.requestAnimationFrame(upd); } }, { passive: true });
-  W.addEventListener('resize', measure);
-  if (W.ResizeObserver) new ResizeObserver(measure).observe(ab);
+  W.addEventListener('resize', soon);
+  W.addEventListener('load', measure);
+  if (W.ResizeObserver) new ResizeObserver(soon).observe(D.body);
   measure();
 })();
 
@@ -5505,27 +5435,28 @@ function bootHero(root, cfg) {
   };
   if (REDUCED) { MSG.slice(-4).forEach(function (m) { var r = row(bubble(m)); r.classList.add('in'); }); return; }
   var timers = [], running = false, inView = false;
+  var K = 1 / 1.3; /* темп сообщений ×1.3 */
   var clear = function () { timers.forEach(clearTimeout); timers = []; };
   var at = function (ms, fn) { timers.push(setTimeout(fn, ms)); };
   var play = function () {
     clear(); running = true;
     feed.classList.remove('is-fade');
     feed.innerHTML = '';
-    var t = 500;
+    var t = 500 * K;
     MSG.forEach(function (m) {
       if (m.me) {
         at(t, function () { row(bubble(m), 'me'); setTimeout(prune, 600); });
-        t += 900 + m.t.length * 12;
+        t += (900 + m.t.length * 12) * K;
       } else {
         var ty = null;
         at(t, function () { ty = row('<span class="fq-typing" aria-hidden="true"><i></i><i></i><i></i></span>', 'typing'); setTimeout(prune, 600); });
-        t += 900 + Math.min(1400, m.t.length * 16);
+        t += (900 + Math.min(1400, m.t.length * 16)) * K;
         at(t, function () { if (ty && ty.parentNode) ty.parentNode.removeChild(ty); row(bubble(m)); setTimeout(prune, 600); });
-        t += 1300 + m.t.length * 10;
+        t += (1300 + m.t.length * 10) * K;
       }
     });
-    at(t + 3600, function () { feed.classList.add('is-fade'); });
-    at(t + 4300, function () { if (inView) play(); else running = false; });
+    at(t + 3600 * K, function () { feed.classList.add('is-fade'); });
+    at(t + 4300 * K, function () { if (inView) play(); else running = false; });
   };
   var stop = function () { clear(); running = false; };
   if ('IntersectionObserver' in W) {
@@ -5599,6 +5530,35 @@ function bootHero(root, cfg) {
   };
   new ResizeObserver(fit).observe(map);
   fit();
+})();
+
+(function () {
+  /* услуги на телефоне: три карточки и кнопка «Все …», раскрытие без потери места на странице */
+  var D = document, W = window;
+  var sec = D.getElementById('services');
+  if (!sec) return;
+  var mq = W.matchMedia('(max-width: 1023.98px)');
+  var labels = [];
+  sec.querySelectorAll('.sv-all-l').forEach(function (l) { labels.push([l, l.textContent]); });
+  var setLabels = function (open) { labels.forEach(function (p) { p[0].textContent = open ? 'Свернуть' : p[1]; }); };
+  sec.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('.sv-all a');
+    if (a) {
+      if (!mq.matches) return;
+      e.preventDefault();
+      var open = !sec.classList.contains('is-all');
+      var y0 = a.getBoundingClientRect().top;
+      sec.classList.toggle('is-all', open);
+      setLabels(open);
+      a.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (!open) { var y1 = a.getBoundingClientRect().top; if (Math.abs(y1 - y0) > 2) W.scrollBy(0, y1 - y0); }
+      return;
+    }
+    if (e.target.closest && e.target.closest('.sv-seg button') && sec.classList.contains('is-all')) {
+      sec.classList.remove('is-all'); setLabels(false);
+    }
+  });
+  sec.querySelectorAll('.sv-all a').forEach(function (a) { a.setAttribute('aria-expanded', 'false'); });
 })();
 
 (function () {
@@ -5687,7 +5647,20 @@ function bootHero(root, cfg) {
     } catch (e) {}
     var dropPre = function () { H.classList.remove('bb-preloading'); hero.classList.remove('is-loading'); var pp = D.querySelector('.bbh-pre'); if (pp && pp.parentNode) pp.parentNode.removeChild(pp); };
     if (!pre || !pre.parentNode) H.classList.remove('bb-preloading');
-    try { BB.hero = bootHero(hero, { prefix: 'bbh' }); } catch (e) { dropPre(); if (W.console) console.error(e); }
+    var heroScene = function (w, h, mob) {
+      if (!mob) {
+        var rx = w < 1280 ? 0.72 : 0.7;
+        return { horizon: 0.36, sunX: rx, sunY: 0.325, ringX: rx, ringR: Math.min(0.3, (w * (1 - rx) - 36) / h), sunGlow: 0.2, tube: 0.0036, glowMix: 0.42, sunBright: 1.0 };
+      }
+      var hr = hero.getBoundingClientRect(), top = hero.querySelector('.bbh-top'), bot = hero.querySelector('.bbh-bottom');
+      var topB = top ? top.getBoundingClientRect().bottom - hr.top : h * 0.3;
+      var botT = bot ? bot.getBoundingClientRect().top - hr.top : h * 0.72;
+      var hzPx = topB + Math.max(110, (botT - topB) * 0.6);
+      var hz = Math.min(0.62, Math.max(0.3, 1 - hzPx / h));
+      var rr = Math.max(0.1, Math.min(0.43 * w / h, (hzPx - topB - (h < 700 ? 16 : 34)) / h, (w - 48) / (2 * h)));
+      return { horizon: hz, sunX: 0.5, sunY: hz - 0.04, ringX: 0.5, ringR: rr, sunGlow: 0.155, tube: 0.0032, stretch: 0.85, glowMix: 0.4, sunBright: 0.95 };
+    };
+    try { BB.hero = bootHero(hero, { prefix: 'bbh', scene: heroScene }); } catch (e) { dropPre(); if (W.console) console.error(e); }
     setTimeout(function () { if (H.classList.contains('bb-preloading') || hero.classList.contains('is-loading')) dropPre(); }, 9000);
   }
 })();
